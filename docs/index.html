@@ -7,6 +7,13 @@
 <meta name="description" content="养老服务场景下，20 个开源工作台的排名、证据与试跑记录。同一份脱敏样本，7 项可执行验收。">
 <meta name="site-kind" content="software">
 <link rel="stylesheet" href="assets/css/app.css">
+<style>
+.answer-row{display:grid;grid-template-columns:92px 150px minmax(0,1fr) 20px;gap:14px;align-items:baseline;padding:15px 20px;border-bottom:1px solid var(--hair-soft);color:var(--ink)}
+.answer-row:hover{text-decoration:none;background:#f7f7f9}
+.answer-row.last{border-bottom:0}
+.answer-row span:last-child{color:var(--muted)}
+@media(max-width:760px){.answer-row{grid-template-columns:1fr 20px;gap:6px}.answer-row span:nth-child(1){grid-column:1}.answer-row b{grid-column:1}.answer-row span:nth-child(3){grid-column:1}.answer-row span:last-child{grid-row:1;grid-column:2}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -32,9 +39,9 @@
     <h1>一周照护记录，交给一条<em>会停下来等人</em>的流水线</h1>
     <p class="lede">难点不在让模型写出通顺的周报。难点在：每条风险都能回到原始记录的第几行，人不点头时流程不往下走，模型超时后产物还在、不重复执行。</p>
     <div class="hero-meta">
-      <span><i class="on"></i>46 个候选，20 个入库</span>
+      <span><i class="on"></i>62 个候选，20 个入库</span>
       <span><i class="on"></i>7 项验收已跑通</span>
-      <span><i></i>6 项因环境缺失未验证</span>
+      <span><i></i>5 类环境缺失未验证</span>
       <span><i></i>样本为合成数据</span>
     </div>
   </section>
@@ -71,6 +78,21 @@
           <h3 style="margin-bottom:10px">验收必须可执行</h3>
           <p style="color:var(--ink-2)">单模型基线给了 4 条「看起来对」的引文，行号全是编的，周报还漏了自杀意念。加上确定性核验后，7 条风险全部可回溯，平均句长从 26 字降到 14.5 字。</p>
         </div>
+      </div>
+
+      <div class="reveal" style="margin-top:34px;border:1px solid var(--hair);border-radius:12px;overflow:hidden">
+        <div style="padding:16px 20px;background:var(--canvas-2);border-bottom:1px solid var(--hair-soft)">
+          <b style="font-size:13px;letter-spacing:.04em;color:var(--muted)">如果你只想要一个答案</b>
+        </div>
+        <a href="workbenches.html#p-dify" class="answer-row">
+          <span style="font-size:12px;color:var(--muted)">最省事</span><b>Dify · 97</b><span style="font-size:14.5px;color:var(--ink-2)">画布上直接放「人工输入」节点，暂停状态落库；五步都能接住。</span><span style="color:var(--muted)">→</span>
+        </a>
+        <a href="workbenches.html#p-langgraph" class="answer-row">
+          <span style="font-size:12px;color:var(--muted)">最可控</span><b>LangGraph · 84</b><span style="font-size:14.5px;color:var(--ink-2)">检查点跨进程可恢复，本机实测过；代价是界面要自己写。</span><span style="color:var(--muted)">→</span>
+        </a>
+        <a href="workbenches.html#p-companion" class="answer-row last">
+          <span style="font-size:12px;color:var(--muted)">最贴业务</span><b>养老运行时 · 76</b><span style="font-size:14.5px;color:var(--ink-2)">风险分级在生成之前，高危直接进家属告警；代码量小，规则看得懂。</span><span style="color:var(--muted)">→</span>
+        </a>
       </div>
 
       <div class="callout warn reveal" style="margin-top:34px">
@@ -142,7 +164,7 @@
             <li><span class="k">纳入</span>　能承接样题至少一步；有可运行代码或可粘贴配置；有明确许可</li>
             <li><span class="k">合并</span>　同一项目的镜像、桌面壳、示例仓库合并到主仓库</li>
           </ul>
-          <p style="color:var(--muted);font-size:14px">46 个候选里，20 个入库。落选的 26 个中，有 9 个只有 README 或课程作业性质，7 个近一年无提交，10 个与样题只沾边（纯硬件、纯论文、纯聊天壳）。</p>
+          <p style="color:var(--muted);font-size:14px">62 个候选里，20 个入库。其余 42 个未入选：多数与样题只沾边，或只能承接其中一步；4 个近一年无提交。每个候选的星数、许可、最近推送在来源页的 scan.tsv。</p>
         </div>
         <div class="prose">
           <h3 style="margin-bottom:10px">评分</h3>
