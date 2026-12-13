@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>照护流水线：20 个可运行工作台的选型与实测</title>
+<meta name="description" content="养老服务场景下，20 个开源工作台的排名、证据与试跑记录。同一份脱敏样本，7 项可执行验收。">
+<meta name="site-kind" content="software">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="dot"></span>照护流水线</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html" aria-current="page">总表</a>
+      <a href="workbenches.html">20 个工作台</a>
+      <a href="demo.html">三路径</a>
+      <a href="trial.html">试跑记录</a>
+      <a href="dossier.html">附录</a>
+      <a href="sources.html">来源</a>
+    </nav>
+    <span class="nav-meta">2026-12-13</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow">独立选型报告 · 检索与实测于 2026-12-13</p>
+    <h1>一周照护记录，交给一条<em>会停下来等人</em>的流水线</h1>
+    <p class="lede">难点不在让模型写出通顺的周报。难点在：每条风险都能回到原始记录的第几行，人不点头时流程不往下走，模型超时后产物还在、不重复执行。</p>
+    <div class="hero-meta">
+      <span><i class="on"></i>46 个候选，20 个入库</span>
+      <span><i class="on"></i>7 项验收已跑通</span>
+      <span><i></i>6 项因环境缺失未验证</span>
+      <span><i></i>样本为合成数据</span>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="关键数字">
+    <div class="stats reveal">
+      <div class="stat"><b><span data-count="32338">32,338</span> 万</b><span>60 周岁及以上人口<br>2025 年末，国家统计局</span></div>
+      <div class="stat"><b><span data-count="23.0" data-dec="1">23.0</span>%</b><span>占总人口比重<br>比上年末提高</span></div>
+      <div class="stat"><b><span data-count="768.0" data-dec="1">768.0</span> 万张</b><span>养老服务床位<br>养老机构 3.9 万个</span></div>
+      <div class="stat"><b><span data-count="27">27</span> 条</b><span>脱敏照护日志<br>7 天，3 种药，1 份评估</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">01 / 结论</div>
+        <div>
+          <h2>先说三个不太好听的发现</h2>
+          <p class="lede" style="margin-top:18px">排名只是结果。真正影响你搭工作台的，是下面三件事。</p>
+        </div>
+      </div>
+
+      <div class="cols-3 reveal">
+        <div>
+          <h3 style="margin-bottom:10px">专用仓库很小，但懂业务</h3>
+          <p style="color:var(--ink-2)">养老场景最大的专用 Agent 仓库只有 49 星。它把「风险分级」放在生成之前：先 100ms 判级，高危直接进家属告警，不让文案质量影响要不要叫人。通用工作台没有一个原生懂这件事。</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">恢复能力分三档</h3>
+          <p style="color:var(--ink-2)">能重试、能断点、能跨进程续跑，是三件不同的事。前两档很常见，第三档只有少数：LangGraph 在本机三个独立进程里跑通了，ADK 写在架构文档里，Dify 把暂停状态落了库。</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:10px">验收必须可执行</h3>
+          <p style="color:var(--ink-2)">单模型基线给了 4 条「看起来对」的引文，行号全是编的，周报还漏了自杀意念。加上确定性核验后，7 条风险全部可回溯，平均句长从 26 字降到 14.5 字。</p>
+        </div>
+      </div>
+
+      <div class="callout warn reveal" style="margin-top:34px">
+        <h4>如果只做一件事</h4>
+        <p style="margin:0">先把「人工确认」做成运行时可暂停的状态，再谈生成质量。Dify 的人工输入节点、n8n 的 Wait、LangGraph 的 interrupt，都是同一个机制的不同外壳：人不在场时，流程停住，状态落库，第二天从原处继续。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rank">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">02 / 排名总表</div>
+        <div>
+          <h2>20 个工作台，按能不能接住这件事排</h2>
+          <p class="lede" style="margin-top:18px">业务适配 40、本地与远程协同 30、运行追踪与恢复 20、维护与许可 10。星数只在同分时参考。</p>
+        </div>
+      </div>
+
+      <div class="table-tools" role="group" aria-label="筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部 20</button>
+        <button class="chip" data-filter="ui" aria-pressed="false">有可视界面</button>
+        <button class="chip" data-filter="local" aria-pressed="false">本地模型一等公民</button>
+        <button class="chip" data-filter="checkpoint" aria-pressed="false">有检查点</button>
+        <button class="chip" data-filter="elder" aria-pressed="false">养老专用</button>
+      </div>
+
+      <div class="table-wrap reveal">
+        <table class="rank" id="rank">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th data-key="total">项目</th>
+              <th data-key="total">总分</th>
+              <th>四项分项</th>
+              <th>客户端在哪运行</th>
+              <th>模型选择</th>
+              <th>恢复机制</th>
+              <th>核验等级</th>
+            </tr>
+          </thead>
+          <tbody id="rank-body"></tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i style="background:var(--biz)"></i>业务适配 40</span>
+        <span><i style="background:var(--collab)"></i>本地与远程协同 30</span>
+        <span><i style="background:var(--trace)"></i>运行追踪与恢复 20</span>
+        <span><i style="background:var(--maint)"></i>维护与许可 10</span>
+        <span style="color:var(--muted-2)">点表头排序，点行跳到该项目的图解</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">03 / 怎么算的</div>
+        <div><h2>检索范围与评分口径</h2></div>
+      </div>
+      <div class="cols-2">
+        <div class="prose">
+          <h3 style="margin-bottom:10px">检索</h3>
+          <ul class="list-plain">
+            <li><span class="k">日期</span>　2026-12-13，GitHub REST API 实时取数</li>
+            <li><span class="k">中文词</span>　养老、智慧养老、陪护、老人 智能体、端侧老人关怀</li>
+            <li><span class="k">英文词</span>　eldercare、elderly care、senior care agent、caregiver、dementia assistant、fall detection、long-term care</li>
+            <li><span class="k">通用词</span>　llm workbench、multi-agent workflow、local models、human-in-the-loop、durable execution、llm gateway</li>
+            <li><span class="k">纳入</span>　能承接样题至少一步；有可运行代码或可粘贴配置；有明确许可</li>
+            <li><span class="k">合并</span>　同一项目的镜像、桌面壳、示例仓库合并到主仓库</li>
+          </ul>
+          <p style="color:var(--muted);font-size:14px">46 个候选里，20 个入库。落选的 26 个中，有 9 个只有 README 或课程作业性质，7 个近一年无提交，10 个与样题只沾边（纯硬件、纯论文、纯聊天壳）。</p>
+        </div>
+        <div class="prose">
+          <h3 style="margin-bottom:10px">评分</h3>
+          <ul class="list-plain">
+            <li><span class="k">业务适配 40</span>　输入解析、风险抽取、家属版生成、人工复核、存档追溯，各 8 分</li>
+            <li><span class="k">本地与远程协同 30</span>　本地模型 10、远程模型 8、按任务路由或降级 7、多智能体 5</li>
+            <li><span class="k">运行追踪与恢复 20</span>　追踪 6、重试与超时 4、检查点与续跑 5、人工门 5</li>
+            <li><span class="k">维护与许可 10</span>　许可宽松度 4、近 90 天活跃 3、文档与测试 3</li>
+            <li><span class="k">并列</span>　按 GitHub 星数降序，仅为可复现，不代表质量</li>
+          </ul>
+          <p style="color:var(--muted);font-size:14px">分项是我按源码与文档判的，不是项目自评。每个分项的扣分理由写在各项目页的核验说明里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">04 / 边界</div>
+        <div><h2>哪些结论我没有验证</h2></div>
+      </div>
+      <div class="cols-2">
+        <div class="callout danger reveal">
+          <h4>环境缺失，未启动</h4>
+          <p>本机 Docker 守护进程不可用（colima 安装损坏），磁盘余量不足 3GB。Dify、n8n、Langflow、Flowise、Open WebUI、OpenCare、SilverPilot 都没有实际启动，只核到源码与文档。</p>
+          <p style="margin:0">这些项目的「实测受限」不是它们的错，是我这边跑不起来。</p>
+        </div>
+        <div class="callout warn reveal">
+          <h4>没有远程模型凭证</h4>
+          <p>环境里没有任何云模型 API Key。远程调用只用「不可达端点」验证了失败与降级路径，没有验证真实云模型的输出质量与延迟。</p>
+          <p style="margin:0">所有「远程模型更好」的说法，在这份报告里都没有证据。</p>
+        </div>
+      </div>
+      <div class="callout reveal" style="margin-top:20px">
+        <h4>这不是医疗建议</h4>
+        <p style="margin:0">样本是合成数据，药名与剂量取自公开说明书的常见用法，只用于流程验证。任何涉及用药、皮肤、情绪的结论都标了「需护士确认」，系统不给诊断、不给处方。这一条同时受《互联网诊疗监管细则（试行）》约束：严禁使用人工智能自动生成处方。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand" style="margin-bottom:10px"><span class="dot"></span>照护流水线</div>
+      <p style="margin:0;max-width:30rem">一份关于「养老服务 + AI 工作台」的选型与实测记录。所有数字都可回到来源页的链接与仓库 SHA。</p>
+    </div>
+    <div>
+      <h4>页面</h4>
+      <ul>
+        <li><a href="workbenches.html">20 个工作台</a></li>
+        <li><a href="demo.html">三路径演示</a></li>
+        <li><a href="trial.html">试跑记录</a></li>
+        <li><a href="dossier.html">附录：需求与模型</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>口径</h4>
+      <ul>
+        <li>检索日期 2026-12-13</li>
+        <li>评分 40 / 30 / 20 / 10</li>
+        <li>样本为合成数据</li>
+        <li><a href="sources.html">全部来源</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/diagrams.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>来源与许可 · 照护流水线</title>
+<meta name="description" content="政策与统计原文、20 个仓库的版本与 SHA、截图版权、设计参考。每条结论都能回到这里。">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  .src h2 { margin: 48px 0 10px; }
+  .src h2:first-of-type { margin-top: 0; }
+  .src h3 { margin: 26px 0 8px; }
+  table.src-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.src-t th, table.src-t td { border-bottom: 1px solid var(--hair-soft); padding: 8px 9px; text-align: left; vertical-align: top; }
+  table.src-t th { font-size: 11.5px; color: var(--muted); background: var(--canvas-2); font-weight: 600; white-space: nowrap; }
+  table.src-t td.sha { font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .q { border-left: 2px solid var(--hair); padding-left: 14px; margin: 10px 0 16px; font-size: 15.5px; color: var(--ink-2); }
+  .q a { font-size: 12.5px; display: block; margin-top: 4px; color: var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="dot"></span>照护流水线</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">总表</a>
+      <a href="workbenches.html">20 个工作台</a>
+      <a href="demo.html">三路径</a>
+      <a href="trial.html">试跑记录</a>
+      <a href="dossier.html">附录</a>
+      <a href="sources.html" aria-current="page">来源</a>
+    </nav>
+    <span class="nav-meta">2026-12-13</span>
+  </div>
+</header>
+
+<main class="wrap src" id="main" style="padding-top:56px">
+  <p class="eyebrow">来源 · 版本 · 许可</p>
+  <h1 style="font-size:clamp(1.9rem,3.6vw,3rem);max-width:18ch">每条结论的出处</h1>
+  <p class="lede" style="margin-top:18px">政策引用原文，仓库引用 SHA，截图注明作者与路径。找不到出处的结论，我在正文里标了「未验证」。</p>
+
+  <h2>一、政策与统计</h2>
+
+  <h3>国家统计局《2025 年国民经济和社会发展统计公报》</h3>
+  <div class="q">“年末全国人口 140489 万人，比上年末减少 339 万人……60 周岁及以上 32338 万人，占 23.0%；其中 65 周岁及以上 22365 万人，占 15.9%。”<br>“年末全国共有各类提供住宿的民政服务机构 4.2 万个，其中养老机构 3.9 万个……养老服务床位 768.0 万张。”<a href="https://www.stats.gov.cn/sj/zxfb/202602/t20260228_1962662.html" target="_blank" rel="noopener">stats.gov.cn · 2026-02-28 发布</a></div>
+
+  <h3>《中共中央 国务院关于深化养老服务改革发展的意见》（2024-12-30）</h3>
+  <div class="q">“完善老年人能力综合评估制度，评估结果全国范围互认、有关部门按需使用。”<br>“研究设立养老服务相关国家科技重大项目，重点推动人形机器人、脑机接口、人工智能等技术产品研发应用。”<br>“探索开展居家养老安全风险预警和防范服务。”<a href="https://www.gov.cn/gongbao/2025/issue_11826/202501/content_7001310.html" target="_blank" rel="noopener">gov.cn 国务院公报 2025 年第 3 号</a></div>
+
+  <h3>《关于加快建立长期护理保险制度的意见》（2026-03-25）</h3>
+  <div class="q">“建立健全失能等级评估标准体系。完善全国统一的失能等级评估标准，推动评估结果全国范围互认。”<br>“基金主要用于支付符合规定的长期护理服务机构和人员提供长期护理基本服务所发生的费用，原则上不直接向失能人员发放现金。”<br>“研究探索将长期护理相关智能化服务和支持性辅助器具等纳入支付范围。”<a href="https://www.gov.cn/zhengce/202603/content_7063791.htm" target="_blank" rel="noopener">gov.cn · 中央文件</a></div>
+
+  <h3>《互联网诊疗监管细则（试行）》相关报道（2022-06-20）</h3>
+  <div class="q">“处方应由接诊医师本人开具，严禁使用人工智能等自动生成处方。”<br>“其他人员、人工智能软件等不得冒用、替代医师本人提供诊疗服务。”<a href="http://www.gov.cn/zhengce/2022-06/20/content_5696821.htm" target="_blank" rel="noopener">gov.cn 政策解读页（新华社）</a></div>
+  <p style="font-size:13.5px;color:var(--muted)">注：这里引用的是中国政府网转载的政策解读，不是细则全文。正式引用应以国家卫健委原文为准。</p>
+
+  <h3>《中华人民共和国个人信息保护法》第二十八、二十九条</h3>
+  <div class="q">“敏感个人信息是一旦泄露或者非法使用，容易导致自然人的人格尊严受到侵害或者人身、财产安全受到危害的个人信息，包括生物识别、宗教信仰、特定身份、医疗健康、金融账户、行踪轨迹等信息……”<br>“处理敏感个人信息应当取得个人的单独同意。”<a href="http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html" target="_blank" rel="noopener">中国人大网 · 法律全文</a></div>
+
+  <h3>世界卫生组织《Ageing and health》事实清单（2025-10-01）</h3>
+  <div class="q">“By 2030, 1 in 6 people in the world will be aged 60 years or over.”<br>“The number of people aged 80+ is expected to triple between 2020 and 2050 to reach 426 million.”<a href="https://www.who.int/news-room/fact-sheets/detail/ageing-and-health" target="_blank" rel="noopener">who.int</a></div>
+
+  <h3>《国务院办公厅关于发展银发经济增进老年人福祉的意见》（国办发〔2024〕1 号）</h3>
+  <div class="q">“（十五）打造智慧健康养老新业态。”<a href="https://www.gov.cn/zhengce/zhengceku/202401/content_6926088.htm" target="_blank" rel="noopener">gov.cn · 2024-01-15</a></div>
+
+  <h3>《养老服务标准体系建设指南（2025 版）》</h3>
+  <div class="q">“养老服务标准体系框架由服务通用基础、服务提供、服务保障、服务管理 4 个子体系组成。”<a href="https://www.gov.cn/zhengce/zhengceku/202511/content_7049494.htm" target="_blank" rel="noopener">gov.cn · 民函〔2025〕61 号</a></div>
+
+  <h2>二、20 个仓库的核验版本</h2>
+  <p style="font-size:13.5px;color:var(--muted)">SHA 为默认分支在 2026-12-13 的提交，用于固定引用。星数与 release 同日取自 GitHub API。</p>
+  <div class="table-wrap">
+    <table class="src-t">
+      <thead><tr><th>#</th><th>仓库</th><th>★</th><th>Release</th><th>SHA</th><th>许可</th></tr></thead>
+      <tbody id="src-repos"></tbody>
+    </table>
+  </div>
+
+  <h2>三、截图版权</h2>
+  <p style="font-size:13.5px;color:var(--muted)">界面截图版权归各项目作者，本站仅作说明用途，按仓库许可使用并注明路径。若作者要求移除，我会删除。</p>
+  <table class="src-t">
+    <thead><tr><th>文件</th><th>项目</th><th>仓库内路径</th><th>许可</th></tr></thead>
+    <tbody>
+      <tr><td>dify-models.png</td><td>langgenius/dify</td><td class="sha">images/models.png</td><td>Dify Open Source License</td></tr>
+      <tr><td>n8n-editor.png</td><td>n8n-io/n8n</td><td class="sha">assets/n8n-screenshot-readme.png</td><td>Sustainable Use License</td></tr>
+      <tr><td>adk-web.png</td><td>google/adk-python</td><td class="sha">assets/adk-web-dev-ui.png</td><td>Apache-2.0</td></tr>
+      <tr><td>openwebui.gif</td><td>open-webui/open-webui</td><td class="sha">README（cdn.openwebui.com）</td><td>Open WebUI License</td></tr>
+      <tr><td>cherry-provider.webp</td><td>CherryHQ/cherry-studio</td><td class="sha">.github/images/readme/provider-light-en.webp</td><td>AGPL-3.0</td></tr>
+      <tr><td>homecare.jpg</td><td>eclexdex/home-care-agent</td><td class="sha">assets/dashboard.jpg</td><td>MIT</td></tr>
+      <tr><td>companion.png</td><td>yf0522/ai-companion-runtime</td><td class="sha">docs/evidence/02-daily-memory-summary.png</td><td>MIT</td></tr>
+      <tr><td>silverpilot.png</td><td>LeiQingliang/silverpilot</td><td class="sha">docs/screenshots/agent-operations-20260821-0202.png</td><td>Apache-2.0</td></tr>
+    </tbody>
+  </table>
+
+  <h2>四、设计与实现参考</h2>
+  <ul>
+    <li><a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">Leonxlnx/taste-skill</a>：反 AI 味清单（<code>copy-lint.mjs</code> 的 slop 词表）、一屏一节、真实素材、浏览器检查。本站的文案自检参照它的规则。</li>
+    <li><a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener">VoltAgent/awesome-design-md</a>：用一份 DESIGN.md 约束生成结果的做法。本站的视觉基线写在 <code>site/DESIGN.md</code>。</li>
+    <li><a href="https://github.com/alexpate/awesome-design-systems" target="_blank" rel="noopener">alexpate/awesome-design-systems</a>：设计系统索引。</li>
+    <li><a href="https://github.com/primer/css" target="_blank" rel="noopener">primer/css</a>：GitHub 的 hairline 与密度体系。</li>
+    <li><a href="https://developer.apple.com/design/human-interface-guidelines/motion" target="_blank" rel="noopener">Apple HIG · Motion</a>：动效服务于状态变化，尊重「减少动态效果」。</li>
+  </ul>
+
+  <h2>五、本站自己的证据文件</h2>
+  <table class="src-t">
+    <thead><tr><th>文件</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td class="sha">trial/data/care_log_7d.csv</td><td>27 条合成照护日志，含 5 类风险与 1 条家属自行加药</td></tr>
+      <tr><td class="sha">trial/data/meds.csv</td><td>3 种药，用于药名/剂量子集校验</td></tr>
+      <tr><td class="sha">trial/scripts/check_deliverables.py</td><td>7 项可执行验收（P1–P7）</td></tr>
+      <tr><td class="sha">trial/scripts/run_workflow.py</td><td>三阶段工作流，含检查点、降级、人工门、幂等</td></tr>
+      <tr><td class="sha">trial/scripts/lg_interrupt_demo.py</td><td>LangGraph 跨进程中断/恢复</td></tr>
+      <tr><td class="sha">trial/logs/validate_*.txt</td><td>三次验收的原始输出</td></tr>
+      <tr><td class="sha">research/evidence/</td><td>46 个仓库的 README、目录树、release、SHA 快照</td></tr>
+      <tr><td class="sha">research/primary/</td><td>8 份政策与标准原文的纯文本</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout" style="margin:36px 0 20px">
+    <h4>引用建议</h4>
+    <p style="margin:0">如果你要对外使用这份材料，请引用具体页面与日期（2026-12-13），不要引用「某份报告说」。政策数字以 gov.cn 原文为准，仓库结论以对应 SHA 为准。</p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><div class="brand" style="margin-bottom:10px"><span class="dot"></span>照护流水线</div><p style="margin:0">来源页是这份报告的底座。任何一条结论，都应该能在这里找到落点。</p></div>
+    <div><h4>返回</h4><ul><li><a href="index.html">排名总表</a></li><li><a href="trial.html">试跑记录</a></li></ul></div>
+    <div><h4>许可</h4><ul><li>本站文字：CC BY 4.0</li><li>代码：MIT</li><li>截图：见上表</li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script>
+(function(){
+  const t=document.getElementById('src-repos');
+  t.innerHTML=CARE_DATA.items.map(w=>`<tr>
+    <td>${w.rank}</td>
+    <td><a href="https://github.com/${w.repo}" target="_blank" rel="noopener">${w.repo}</a></td>
+    <td>${w.stars.toLocaleString('en-US')}</td>
+    <td>${w.release}</td>
+    <td class="sha">${w.head}</td>
+    <td>${w.license}</td>
+  </tr>`).join('');
+})();
+</script>
+</body>
+</html>

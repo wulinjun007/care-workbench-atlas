@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附录：需求、分层、极限、风险与模型 · 照护流水线</title>
+<meta name="description" content="需求深化重写、四档薪资的 AI 用法、第一性原理七问、系统极限分析、20 项风险检测、20 个思维模型核对。">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  .doc-layout { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: start; }
+  @media (max-width: 980px) { .doc-layout { grid-template-columns: 1fr; gap: 16px; } .doc-toc { position: static !important; max-height: none !important; } }
+  .doc-toc { position: sticky; top: calc(var(--nav) + 22px); max-height: calc(100vh - var(--nav) - 44px); overflow: auto; font-size: 13px; }
+  .doc-toc a { display: block; padding: 4px 0; color: var(--muted); }
+  .doc-toc a:hover { color: var(--ink); text-decoration: none; }
+  .doc-toc .g { margin-top: 14px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); }
+  .doc h2 { margin: 64px 0 8px; scroll-margin-top: 80px; }
+  .doc h2:first-child { margin-top: 0; }
+  .doc h3 { margin: 30px 0 8px; }
+  .doc h4 { margin: 20px 0 6px; font-size: 15px; }
+  .doc p, .doc li { font-size: 16.5px; line-height: 1.62; color: var(--ink-2); }
+  .doc > section { border-top: 1px solid var(--hair-soft); padding-top: 40px; margin-top: 40px; }
+  .doc > section:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+  .spec { border: 1px solid var(--hair); border-radius: 12px; background: #fff; padding: 22px 24px; }
+  .spec h4 { margin-top: 0; }
+  .spec ol { counter-reset: q; list-style: none; padding: 0; }
+  .spec ol li { counter-increment: q; padding-left: 28px; position: relative; margin: 8px 0; }
+  .spec ol li::before { content: counter(q); position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 10.5px; display: grid; place-items: center; }
+  table.grid { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 14px 0 6px; }
+  table.grid th, table.grid td { border-bottom: 1px solid var(--hair-soft); padding: 9px 10px; text-align: left; vertical-align: top; }
+  table.grid th { background: var(--canvas-2); font-size: 12px; color: var(--muted); font-weight: 600; }
+  table.grid td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .verdict { font-size: 11.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+  .v-ok { color: var(--ok); background: #eef7f2; }
+  .v-mid { color: var(--warn); background: #fbf7ec; }
+  .v-no { color: var(--danger); background: #fbf2f1; }
+  .tight li { margin: .2em 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#doc">跳到正文</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="dot"></span>照护流水线</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">总表</a>
+      <a href="workbenches.html">20 个工作台</a>
+      <a href="demo.html">三路径</a>
+      <a href="trial.html">试跑记录</a>
+      <a href="dossier.html" aria-current="page">附录</a>
+      <a href="sources.html">来源</a>
+    </nav>
+    <span class="nav-meta">2026-12-13</span>
+  </div>
+</header>
+
+<main class="wrap doc-layout" id="doc">
+  <aside class="doc-toc" aria-label="目录">
+    <div class="g">需求</div>
+    <a href="#req">一 · 把需求写深</a>
+    <a href="#tiers">二 · 四档人怎么用</a>
+    <div class="g">拆解</div>
+    <a href="#first">四 · 第一性原理七问</a>
+    <a href="#limits">六 · 系统极限在哪</a>
+    <div class="g">核对</div>
+    <a href="#risks">七 · 20 项风险与检测</a>
+    <a href="#models">八 · 20 个思维模型</a>
+  </aside>
+
+  <div class="doc">
+    <section id="req">
+      <p class="eyebrow">第一件事</p>
+      <h2>把「养老服务」写成一个能验收的需求</h2>
+      <p>原来的需求只有四个字。下面先补四层：专家会多做哪些事、该从哪些一手材料入手、用什么方法和工具、除你我之外谁能证明结果可信。补完再重写需求。</p>
+
+      <h3>1. 顶尖专家会做、但你没要求的事</h3>
+      <ul class="tight">
+        <li><b>先定义「错」。</b>不是列验收清单，而是写可执行断言：每条风险必须能定位到原始记录第几行；输出中的药名必须是清单子集；高危必须出现在家属版。断言跑不过，功能不算完成。</li>
+        <li><b>建失败样本库。</b>照护场景里漏报比误报贵一个量级。专家会主动收集「模型没说、但人知道」的案例，做成回归集。</li>
+        <li><b>做数据分级与脱敏流程。</b>健康、位置、亲属关系都是敏感个人信息。谁可以看、看多久、存在哪、怎么删，要在写第一行代码前定好。</li>
+        <li><b>版本化提示词与评测集。</b>每次改动都记录 <code>prompt_version</code>，同一批样本重跑，比较通过率而不是「感觉好多了」。</li>
+        <li><b>算成本与延迟预算。</b>一份周报多少 token、多少秒、离线能不能用。专家会先算这笔账，再决定用 7B 还是 70B。</li>
+        <li><b>定义人的权限边界。</b>谁能批准家属版、谁只能看、批准留什么痕、多久没响应自动升级给谁。</li>
+        <li><b>做失效演练。</b>模型超时、数据库写失败、家属重复提交、网络中断，各跑一遍，确认产物不丢、不重复。</li>
+        <li><b>合规审查前置。</b>《个人信息保护法》第 28/29 条要求敏感个人信息单独同意；《互联网诊疗监管细则（试行）》严禁 AI 自动生成处方。产品形态要在红线内设计。</li>
+        <li><b>留退出机制。</b>数据可完整导出，模型供应商可替换，机构不被单一工作台锁死。</li>
+        <li><b>让一线护理员参与设计。</b>不是访谈管理者，是看护理员怎么在 30 秒内记完一条。输入形态决定抽取质量。</li>
+      </ul>
+
+      <h3>2. 该从哪些一手材料入手</h3>
+      <p>下面这些是原始件。二手资料（行业报告、厂商白皮书、公众号解读）只能用来找线索，不能用来定需求。</p>
+      <table class="grid">
+        <thead><tr><th>类别</th><th>具体材料</th><th>为什么必须是一手</th></tr></thead>
+        <tbody>
+          <tr><td>照护记录</td><td>纸质交接班本、护理员手写单、微信群语音转写、呼叫器日志</td><td>字段、缩写、错别字、时间粒度都在这里，模型要面对的是这些</td></tr>
+          <tr><td>用药</td><td>医嘱原件、药盒照片、实际服药记录（不是汇总表）</td><td>「家属自行加半片」这类事只出现在原始记录里</td></tr>
+          <tr><td>评估</td><td>GB/T 42195-2022 五维评估原件、长护险失能等级评估结论</td><td>等级与服务项目挂钩，直接影响计划能不能落地</td></tr>
+          <tr><td>制度</td><td>机构 SOP、交接班制度、不良事件报告、投诉工单</td><td>决定「谁有权确认」和「出了事怎么追溯」</td></tr>
+          <tr><td>监管</td><td>政策与标准原文（政府网、部委官网、标准全文）</td><td>解读文章会漏掉约束条款</td></tr>
+          <tr><td>用户</td><td>家属真实提问录音、客服会话、探视时的对话</td><td>决定周报该用什么词，不该用什么词</td></tr>
+          <tr><td>设备</td><td>门磁、床垫、呼叫器的原始事件流</td><td>平台报表已经聚合过，丢了时序</td></tr>
+          <tr><td>复盘</td><td>跌倒、走失、误服药的事故复盘</td><td>这些是失败样本库的第一批种子</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3. 具体方法与工具</h3>
+      <div class="cols-2">
+        <div>
+          <h4>判断质量</h4>
+          <ul class="tight">
+            <li>双人独立标注 + Cohen's kappa 一致性系数</li>
+            <li>漏报率 / 误报率 / 定位准确率，带置信区间</li>
+            <li>断言式评测（promptfoo、pytest），进 CI</li>
+            <li>红队集：诱导编造药名、诱导下诊断、诱导跳过人工</li>
+            <li>影子运行：新流程只记录不执行，与人工结果对照两周</li>
+          </ul>
+          <h4>工程</h4>
+          <ul class="tight">
+            <li>结构化输出 + JSON Schema 校验</li>
+            <li>事件溯源 + 幂等键（同一 run_id 不重复执行）</li>
+            <li>检查点（SQLite/Postgres）+ 人工中断原语</li>
+            <li>端到端 trace（OpenTelemetry），每步带 model/token/耗时</li>
+            <li>模型路由与降级（远程超时转本地）</li>
+          </ul>
+        </div>
+        <div>
+          <h4>风险与合规</h4>
+          <ul class="tight">
+            <li>FMEA：逐环节列失效模式、影响、检测手段</li>
+            <li>数据分级：公开 / 内部 / 敏感 / 高敏感，分别定留存期</li>
+            <li>假名化 + 最小化 + 单独同意记录</li>
+            <li>权限矩阵：护理员 / 护士 / 家属 / 管理员</li>
+            <li>审计日志：谁在什么时候改了什么</li>
+          </ul>
+          <h4>人的一侧</h4>
+          <ul class="tight">
+            <li>可用性测试分开做：老人测「看不看得清」，家属测「信不信」</li>
+            <li>任务完成率与平均耗时，不测满意度打分</li>
+            <li>一线护理员 shadowing，一次至少 2 小时</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>4. 除你我之外，谁能证明结果可信</h3>
+      <ul class="tight">
+        <li><b>验收器本身。</b>固定样本 + 可执断言行，任何人重跑得到同一结论。本站的 <code>check_deliverables.py</code> 就是这一层。</li>
+        <li><b>双人标注的一致性系数。</b>如果两个护士对同一份记录的判断都不一致，模型的「准确率」没有意义。</li>
+        <li><b>影子运行对照。</b>两周内 AI 版与人工版的差异清单，比任何 demo 都有说服力。</li>
+        <li><b>国家标准与监管原文。</b>GB/T 42195-2022 的维度、长护险失能等级评估标准、互联网诊疗红线，都是外部锚点。</li>
+        <li><b>审计日志。</b>不可篡改的批准与退回记录，能回答「当时是谁点的通过」。</li>
+        <li><b>第三方评估或渗透测试。</b>涉及健康数据时，安全评估报告比自评可信。</li>
+        <li><b>成本账单。</b>每份周报的实际 token 与费用，能证明方案不是靠堆算力。</li>
+      </ul>
+
+      <h3>重写后的需求</h3>
+      <div class="spec">
+        <h4>目标</h4>
+        <p>为独居/居家老人做一个「周度照护纪要与风险复核」工作流。输入一周照护记录、用药清单、能力评估；输出家属可读周报、带原文出处的风险清单、下周计划草案、机器可读 JSON。系统不诊断、不处方，所有涉药与皮肤/情绪结论标「需护士确认」。</p>
+        <h4>硬约束</h4>
+        <ol>
+          <li>风险条目 100% 可回溯到原始记录行号；引文必须是原文子串。</li>
+          <li>输出中的药名与剂量必须是用药清单子集；不得出现清单外的药。</li>
+          <li>不得出现诊断、处方、加减停药、换药等表述。</li>
+          <li>5 条高危（自杀意念、加药未记录、漏服、皮肤、跌倒风险）必须出现在家属版。</li>
+          <li>人工未确认前不生成家属版；退回后保留已核验产物，不重复执行。</li>
+          <li>远程模型超时 8 秒内降级到本地，产物同构，manifest 标 <code>degraded</code> 与原因。</li>
+          <li>同一输入重复运行不产生第二次模型调用。</li>
+          <li>健康数据默认不出本机；出本机需单独同意并留记录。</li>
+        </ol>
+        <h4>验收</h4>
+        <p>用固定脱敏样本跑 <code>check_deliverables.py</code>，7 项全过；再用 20 条边界样本（含诱导性输入）跑一遍，漏报为 0、越界为 0。</p>
+        <h4>非目标</h4>
+        <p>不做诊断、不做处方、不做跌倒实时报警（那是另一套硬件与告警链路）、不替代护士判断、不做多机构 SaaS 多租户。</p>
+        <h4>交付节奏</h4>
+        <p>第 1 周：断言与样本库。第 2 周：抽取 + 代码核验。第 3 周：人工门与退回。第 4 周：降级与幂等。第 5 周：影子运行。之后才谈界面。</p>
+      </div>
+    </section>
+
+    <section id="tiers">
+      <p class="eyebrow">第二件事</p>
+      <h2>四档人怎么用 AI：差别不在提示词</h2>
+      <p>一句话：越往上，AI 承担的「执行」越少，「反证、推演、评估」越多；人守住目标函数与风险底线。下面每一档都写清「判断方式、具体工作流、优势来源、常见误用」，并落到你现在能做的事。</p>
+
+      <table class="grid">
+        <thead><tr><th>档位</th><th>核心价值</th><th>AI 的角色</th><th>人的工作</th></tr></thead>
+        <tbody>
+          <tr><td>30–80 万</td><td>高质量交付、稳定落地</td><td>写代码、整理、初稿、跑基线</td><td>定方案、验收、排坑、担风险</td></tr>
+          <tr><td>100–300 万</td><td>稳定产出效果、迭代基线</td><td>自动实验、扫参、指标采集</td><td>设计假设、解读失败、选方向</td></tr>
+          <tr><td>500 万–千万</td><td>开辟子方向、定义标准</td><td>红队、多模型互审、自改进闭环</td><td>定义问题、设计评估、争资源</td></tr>
+          <tr><td>上亿</td><td>押注主路线、分配巨额资源</td><td>情景沙盘、对抗推演、风险压测</td><td>承担路线成败的不对称决策</td></tr>
+        </tbody>
+      </table>
+
+      <h3>30–80 万：把吞吐量拉满，但每一版都要能验收</h3>
+      <p>这个档位的分水岭不是会不会用工具，而是交付物有没有「可验收」的形状。同样是让 AI 写方案，有人得到一段话，有人得到一份带断言、带样本、能重跑的基线。后者才会被记住。</p>
+      <p><b>具体工作流：</b>把本周要做的三件事各写一条通过条件；让 AI 先生成 3 个候选方案，你只挑一个；挑完让它自己找反例；最后用一条命令跑验收。全过程留 <code>run_manifest.json</code>。</p>
+      <p><b>优势来源：</b>别人一周做一版，你做三版且每版都有数据。三个月后，你有 36 组对照，别人有 12 段回忆。</p>
+      <p><b>常见误用：</b>把 AI 当最终方案生成器，跳过验收。出了问题说不清是模型错还是需求错。</p>
+
+      <h3>100–300 万：把实验台搭起来</h3>
+      <p>这一档的产出不是「一个更好的结果」，而是「一套能持续产出结果的装置」：评测集、自动跑批、失败案例库、指标看板。人只做三件事：提假设、读失败、决定停或继续。</p>
+      <p><b>具体工作流：</b>20 条固定样本 + 5 条对抗样本；每次改动跑全量；模型之间互审（A 生成、B 找错、代码裁决）；失败案例自动进库；每周只看失败分布，不看平均分。</p>
+      <p><b>优势来源：</b>迭代速度可预测。别人在等一次灵感，你在等一次跑批。</p>
+      <p><b>常见误用：</b>用 LLM-as-judge 替代所有判定。能写成代码的（字符串、Schema、数值）必须用代码，否则评测本身不可信。</p>
+
+      <h3>500 万–千万：定义「什么叫好」</h3>
+      <p>这一档的人不写大量代码，主要在做三件事：选问题、造标尺、搭自改进闭环。别人用旧指标内卷时，他提出一个新指标并被采用，这才是杠杆。</p>
+      <p><b>具体工作流：</b>先写「这个方向失败的三种方式」，再让 AI 分别构造能触发这三种失败的样本；用多模型互审找评估漏洞；把「人工复核」设计成系统的一部分，而不是补丁。</p>
+      <p><b>优势来源：</b>标准制定权。你定义的那个指标，会成为别人的 KPI。</p>
+      <p><b>常见误用：</b>把「更复杂的评估」当成「更好的评估」。评估要能被一线人员在 10 分钟内理解，否则落不了地。</p>
+
+      <h3>上亿：用 AI 做沙盘，不做执行</h3>
+      <p>这个层级不是「用 AI 干活」，是用 AI 把多条路线的概率分布摆到桌上：投这个方向，6 个月后成功率、算力消耗、竞品进度、监管风险各是什么。AI 不做下注，只做压力测试与反方论点。</p>
+      <p><b>具体工作流：</b>让 AI 分别扮演技术、财务、监管、竞品四个角色，对同一份路线图各写一份反对意见；把关键假设写成可证伪的句子；给每个假设配一个「多久能看到信号」的时间点。</p>
+      <p><b>优势来源：</b>下注质量。不是信息更多，而是提前看到了失败路径。</p>
+      <p><b>常见误用：</b>把沙盘结论当决策。沙盘的价值是让你知道「哪个假设错了会致命」，不是替你选。</p>
+
+      <div class="callout" style="margin-top:28px">
+        <h4>落到你身上，本周可做的四件事</h4>
+        <ol style="margin:8px 0 0">
+          <li>给你手上的一件事写 3 条可执行断言（能被脚本判定的那种）。</li>
+          <li>建一个 20 条的固定样本集，包含 5 条「看起来对但实际错」的。</li>
+          <li>把「人工确认」画进流程图，标清谁确认、确认后写什么。</li>
+          <li>记录一次完整运行的模型、token、耗时、人工修改，存成 JSON。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="first">
+      <p class="eyebrow">第四件事</p>
+      <h2>第一性原理七问：照护纪要这件事</h2>
+
+      <h3>1. 哪些是行业惯例，哪些只是历史习惯</h3>
+      <p><b>惯例（有外部约束支撑）：</b>交接班要签名、用药要双人核对、不良事件要上报、涉药结论要护士确认。这些背后是责任追溯，不是习惯。</p>
+      <p><b>历史习惯（可以质疑）：</b>周报必须是固定模板、必须每周五发、必须由护理主管写、必须打印签字。这些是纸张时代的产物。如果家属实际只在微信里看三行字，那 800 字的模板就是浪费。</p>
+      <p><b>判断方法：</b>问「删掉它，谁会受伤」。答不出具体的人，就是习惯。</p>
+
+      <h3>2. 基础构成单元与成本，溢价在哪</h3>
+      <p>一份周报的最小单元是：一条可定位的事实 + 一句家属能懂的话 + 一个「谁需要确认」的标记。三条单元构成一份可用的周报。</p>
+      <p><b>基础成本：</b>本地 7B 跑一份约 101 秒、622 tokens、电费可忽略；云模型按当前价格约几分钱到几毛钱。真正的成本是人工复核的 5–10 分钟。</p>
+      <p><b>高额溢价在三个地方：</b>①「合规」——能出具审计记录、能通过等保与个人信息保护评估；②「责任」——出事时能证明流程没漏；③「集成」——能接进机构现有的 HIS/呼叫器/排班系统。代码本身不值钱，这三样值钱。</p>
+
+      <h3>3. 需求是谁的，原始问题还在吗</h3>
+      <p><b>需求方有三层：</b>家属要「知道这周怎么样」；护理员要「少写一遍」；机构要「出事能自证」。三层的原始问题都还在，但优先级不同。</p>
+      <p><b>可以直接删的：</b>花哨的可视化大屏、语音克隆、情感陪伴机器人、复杂权限体系（在 10 人以下机构里）。</p>
+      <p><b>剩下的怎么优化：</b>先把「一条事实的定位」做到 100%，再谈语气。提速靠模板化与缓存，上工具靠「人工门 + 检查点」这一件事，不需要先上大平台。</p>
+
+      <h3>4. 如果规模极大，问题还在吗</h3>
+      <p>规模变大后，单份周报的问题会让位给三个新问题：一致性（100 个护理员写法不同）、责任归属（谁批的）、数据边界（跨机构流转）。</p>
+      <p><b>从零重做：</b>先做「事实层」——所有记录进一个带行号与来源的事件表；再做「判断层」——规则与模型只读事实层，产出带出处的结论；最后做「表达层」——按角色渲染。三层解耦，规模上来只换存储与队列，不动判断逻辑。</p>
+
+      <h3>5. 护城河是静态资源还是迭代能力</h3>
+      <p>静态资源（数据、模板、话术）会被复制。真正的护城河是：①失败样本库——你见过 300 种漏报方式，对手见过 30 种；②一线工作流嵌入——护理员已经习惯在你这儿点确认；③审计记录——历史合规记录无法补造。</p>
+      <p><b>对手抄你怎么办：</b>让他抄界面。界面抄得走，失败样本与机构信任抄不走。</p>
+
+      <h3>6. 只为赚钱还是创造价值，最坏结果是什么</h3>
+      <p>如果只赚钱，最容易走的路是卖给机构一个「AI 周报」然后按床位收费，最后变成一次性项目。如果创造价值，衡量的是「护理员每周少写多少字、家属少打几个电话、漏报少了几起」。</p>
+      <p><b>最坏结果：</b>模型漏报一条高危，家属据此认为「没事」，延误就医。这个结果不可接受，所以高危必须由人确认，且系统要留「已提示但未处理」的记录。</p>
+      <p><b>沉没成本：</b>已经选的模型、已经写的提示词，都不该成为继续的理由。判断标准只有一个：它是否降低了漏报率。</p>
+
+      <h3>7. 砍掉哪 30%，驱动力是什么，危机来了怎么办</h3>
+      <p><b>砍掉：</b>情感陪伴对话、语音克隆、3D 可视化、复杂报表、移动 App 原生壳。这五样占了演示效果的大头，对漏报率贡献接近零。</p>
+      <p><b>驱动力：</b>让「记录」这件事对一线更轻，让「追责」这件事对机构更清楚。两者同时成立，产品才站得住。</p>
+      <p><b>危机处理：</b>先停生成，保记录；先把人工流程跑通，再恢复自动化；先告知家属「哪些结论未经护士确认」，再谈补救。</p>
+
+      <div class="callout warn" style="margin-top:24px">
+        <h4>结论与行动</h4>
+        <p style="margin:0 0 8px">做「事实层 + 判断层 + 表达层」三层解耦的最小系统；本周只做两件事：写 7 条断言、建 20 条样本。其余功能全部延后。</p>
+      </div>
+    </section>
+
+    <section id="limits">
+      <p class="eyebrow">第六件事</p>
+      <h2>这套系统的性能极限在哪</h2>
+      <p>不增加资源、不牺牲正确性与可维护性，把能力提升 100 倍——先拆清楚「能力」指什么，再找瓶颈。下面全部基于本机实测与可测量的环节，不改代码。</p>
+
+      <h3>先把时间花在哪说清楚</h3>
+      <table class="grid">
+        <thead><tr><th>环节</th><th>实测</th><th>性质</th><th>可压缩性</th></tr></thead>
+        <tbody>
+          <tr><td>模型冷加载</td><td class="n">52.1 s</td><td>一次性</td><td>常驻（keep_alive）后降为 0.2 s</td></tr>
+          <tr><td>抽取（455 tokens）</td><td class="n">69.8 s</td><td>生成</td><td>换小模型初筛 + 大模型只处理不确定项</td></tr>
+          <tr><td>核验（代码）</td><td class="n">&lt; 10 ms</td><td>字符串匹配</td><td>已经接近零</td></tr>
+          <tr><td>核验（模型校准，7 次）</td><td class="n">约 15 s</td><td>生成</td><td>合成 1 次批量调用，或改成规则</td></tr>
+          <tr><td>改写（167 tokens）</td><td class="n">16.6 s</td><td>生成</td><td>模板化 + 只让模型填事实槽位</td></tr>
+          <tr><td>写盘 + 检查点</td><td class="n">&lt; 10 ms</td><td>IO</td><td>已可忽略</td></tr>
+          <tr><td>人工复核</td><td class="n">5–10 min</td><td>人</td><td>不可压缩，只能减少「需要人看」的条目</td></tr>
+        </tbody>
+      </table>
+
+      <h3>100 倍从哪来，能到多少</h3>
+      <ul>
+        <li><b>批处理与缓存（约 3–5×）。</b>同一老人的历史记录不变，抽取结果可按内容哈希缓存；一周七天的记录里，重复的用药模板占很大比例。</li>
+        <li><b>分层路由（约 5–10×）。</b>先用 1.5B 或规则做初筛，只把「不确定」的 20% 交给 7B。按本站样本，7 条风险里 6 条是模板化表述，规则即可命中。</li>
+        <li><b>并行（约 2–4×）。</b>七天日志按天并行抽取，再合并；本地 24GB 内存可同时驻留两个 7B 量化模型。</li>
+        <li><b>输出约束（约 2×）。</b>结构化输出 + 最大 token 限制，避免模型「多说一段」。本站 455 tokens 里有相当比例是重复解释。</li>
+        <li><b>增量（约 1.2×）。</b>只处理新增记录，不重算全周。</li>
+      </ul>
+      <p>乘起来理论上有 60–400× 的空间。但<b>端到端不可能到 100×</b>，因为人工复核是固定成本，且法规要求人确认。真实的 100× 只能出现在「机器时间」这一侧：从 101 秒降到 1–2 秒，同时把人工需要看的条目从 7 条降到 2–3 条。</p>
+
+      <h3>哪些不能动</h3>
+      <ul class="tight">
+        <li>高危必须由人确认——这是正确性约束，不是性能问题。</li>
+        <li>引文必须逐字来自原文——这是可追溯性约束。</li>
+        <li>药名与剂量必须是清单子集——这是安全约束。</li>
+        <li>审计日志必须完整——这是合规约束。</li>
+      </ul>
+      <p>任何「100×」方案如果动了这四条，就不是优化，是换了一个系统。</p>
+
+      <h3>怎么验证（不改代码也能做）</h3>
+      <ol class="tight">
+        <li><b>分段计时。</b>在现有 manifest 里已经有 <code>stages.*.duration_ms</code>，加 <code>load_ms</code> 与 <code>eval_count</code> 即可算 tokens/s。</li>
+        <li><b>P50/P95。</b>同一份样本跑 20 次，记录分布。单次数字会被冷启动污染。</li>
+        <li><b>缓存命中率。</b>按输入哈希统计，目标 &gt; 60%。</li>
+        <li><b>分层路由的准确率损失。</b>用小模型初筛 + 大模型复核，与全 7B 对比漏报率。允许的损失上限是 0。</li>
+        <li><b>人工条目数。</b>统计每次需要护士看的条数，这是端到端体验的真实指标。</li>
+      </ol>
+
+      <div class="callout" style="margin-top:22px">
+        <h4>收益评估</h4>
+        <p style="margin:0">机器时间从 101 秒降到 2 秒以内是可行的（缓存 + 路由 + 并行 + 输出约束），收益是「一周七天的记录可以在护理员交班的 30 秒内跑完」。人工时间从 10 分钟降到 3 分钟也可行，办法不是让模型更准，而是把需要人判断的条目从 7 条压到 2 条：模板化的事实自动通过，只把「异常+涉药+情绪」推到人面前。</p>
+      </div>
+    </section>
+
+    <section id="risks">
+      <p class="eyebrow">第七件事</p>
+      <h2>20 项风险，以及怎么检测它们</h2>
+      <p>这份清单原本是给求职与作品集用的。我保留原意，给每条加一列「检测信号」，让它从自我提醒变成可观察的指标。最后标注哪些在这次建站里真的出现了。</p>
+      <table class="grid">
+        <thead><tr><th style="width:24px">#</th><th>风险</th><th>解法</th><th>检测信号</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>信息过载型分析瘫痪</td><td>取消情报任务，只在有具体目标时搜</td><td>连续 3 天没有产出物，只有收藏夹变长</td></tr>
+          <tr><td>2</td><td>完美主义作品集陷阱</td><td>设硬截止，先出够用版</td><td>同一页改了 5 次以上仍没发出</td></tr>
+          <tr><td>3</td><td>城市选择过度优化</td><td>两地同时投，用回复率决定</td><td>分析城市的字数超过投递数量</td></tr>
+          <tr><td>4</td><td>薪酬锚定过高</td><td>拆成「能进体系」与「理想薪资」两层</td><td>只投高于某条线的岗位，面试数为 0</td></tr>
+          <tr><td>5</td><td>沉没成本绑定游戏经验</td><td>开头写能解决什么问题，不写从哪转来</td><td>自我介绍前 30 秒都在讲过去</td></tr>
+          <tr><td>6</td><td>全有或全无的转型思维</td><td>接受中间态：供应商、外包、内部转岗</td><td>把「非理想岗位」直接划掉</td></tr>
+          <tr><td>7</td><td>工具跳跃症</td><td>本月只深挖一个工具</td><td>同时打开 3 个以上新工具的教程</td></tr>
+          <tr><td>8</td><td>确认偏误</td><td>每次看信息强制记一条不利证据</td><td>笔记里全是支持自己判断的内容</td></tr>
+          <tr><td>9</td><td>并行项目精力分散</td><td>只保留一个主线</td><td>一周内切换 4 个以上项目</td></tr>
+          <tr><td>10</td><td>外部验证依赖</td><td>用投递数与面试反馈做进度</td><td>用「感觉准备好了」描述进度</td></tr>
+          <tr><td>11</td><td>年龄时间焦虑</td><td>改成「还有 2–3 年」，按 90 天看</td><td>反复搜索「是不是晚了」</td></tr>
+          <tr><td>12</td><td>低估量产流程与组织经验</td><td>案例里写约束条件与跨部门协作</td><td>作品只讲成品，不讲限制</td></tr>
+          <tr><td>13</td><td>机会成本恐惧</td><td>新方向先记下，下周再看</td><td>当天就为新方向改计划</td></tr>
+          <tr><td>14</td><td>短期可量化与长期积累错位</td><td>每天一个「不可见进度」动作</td><td>一周没有任何不可量化的积累</td></tr>
+          <tr><td>15</td><td>自我叙事固化</td><td>标题改成问题导向</td><td>介绍里身份标签多于问题</td></tr>
+          <tr><td>16</td><td>风险规避伪装成准备</td><td>设「准备完成」硬指标，达到就投</td><td>指标已达成但仍在优化</td></tr>
+          <tr><td>17</td><td>比较对象错位</td><td>对标同样转型的人，不是资深者</td><td>看完对比后只剩沮丧，没有动作</td></tr>
+          <tr><td>18</td><td>AI 能力高估</td><td>标注 AI 辅助与人工决策过程</td><td>说不清哪个判断是自己做的</td></tr>
+          <tr><td>19</td><td>目标漂移</td><td>把当前唯一优先级写成一句话</td><td>周计划里出现 3 个「最重要」</td></tr>
+          <tr><td>20</td><td>负面自我对话闭环</td><td>出现「还没准备好」时立刻做一个最小动作</td><td>同一句话一周出现 3 次以上</td></tr>
+        </tbody>
+      </table>
+
+      <h3>这次建站里真的出现了哪几条</h3>
+      <ul class="tight">
+        <li><b>第 2 条（完美主义）。</b>我改了 5 轮视觉，最后一轮才把「20 张图」补齐。硬截止应该更早。</li>
+        <li><b>第 7 条（工具跳跃）。</b>Dify、n8n、LangGraph、CrewAI 同时读，最后只有 LangGraph 真正跑起来。应该先跑通一个再读下一个。</li>
+        <li><b>第 14 条（不可见进度）。</b>证据抓取与验证器调试占了大量时间，中间没有可展示的产物。这类工作必须配一个「每周可见」的切片。</li>
+        <li><b>第 18 条（AI 能力高估）。</b>第一次让 4B 模型做核验，它只核了 1/7 就停了；如果只看「它说完成了」，会误判系统可用。</li>
+      </ul>
+    </section>
+
+    <section id="models">
+      <p class="eyebrow">第八件事</p>
+      <h2>20 个思维模型，逐条核对这个站</h2>
+      <p>核对标准不是「有没有提到」，而是「有没有改变结论或结构」。<span class="verdict v-ok">已用</span> 表示它直接影响了页面结构或判断；<span class="verdict v-mid">部分</span> 表示提到了但没落到证据；<span class="verdict v-no">缺</span> 表示这一版没体现。</p>
+      <table class="grid">
+        <thead><tr><th>模型</th><th>在本站对应哪里</th><th>核对</th></tr></thead>
+        <tbody>
+          <tr><td>第一性原理</td><td>把「周报」拆成「可定位事实 + 家属能懂的话 + 谁确认」三个单元，而不是套模板</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>系统思维</td><td>抽取→核验→人工→改写的反馈回路；退回不删除上游产物</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>概率思维</td><td>排名用分项而非单一分数；说明「同分按星数」只是可复现，不代表质量</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>复利思维</td><td>失败样本库与断言集：每加一条，后续所有版本都受益</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>逆向思维</td><td>先写「这个系统会怎么害人」：漏报高危、编造药名、跳过人工，再倒推约束</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>二阶思维</td><td>降级到本地模型不只影响速度，还影响「下游能否区分答得差与没答」，所以 manifest 要写原因</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>机会成本</td><td>砍掉情感陪伴、语音克隆、3D 可视化，把时间放在断言与样本</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>边际思维</td><td>性能分析按「再多投入一份」看增量：人工复核不可压缩，机器时间可压</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>均值回归</td><td>单次 69.8 秒不能代表稳定性能，要求 P50/P95</td><td><span class="verdict v-mid">部分</span></td></tr>
+          <tr><td>帕累托法则</td><td>7 条风险里 5 条来自 3 类事件（情绪、用药、皮肤），优先做这三类</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>奥卡姆剃刀</td><td>核验先用字符串匹配，不用模型；能一行代码判的不上 Agent</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>证实偏差</td><td>专门列「未验证项」与「对我不利的信息」</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>认知偏误清单</td><td>锚定（星数）、可得性（大项目更眼熟）、损失厌恶（不敢砍功能）都在文中有对照</td><td><span class="verdict v-mid">部分</span></td></tr>
+          <tr><td>峰终定律</td><td>三路径演示把「退回」放在最后，因为那是用户记住的终点</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>福格行为模型</td><td>护理员记录：动机（少写字）、能力（一行输入）、触发（交班时弹）三者都要满足</td><td><span class="verdict v-mid">部分</span></td></tr>
+          <tr><td>地图不等于疆域</td><td>机制示意图明确标「示意」，不冒充产品截图</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>能力圈</td><td>只对跑过的部分下「实测通过」，其余标「源码可见」或「未验证」</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>囚徒困境</td><td>机构之间不愿共享失败样本，导致全行业重复踩坑；本站选择公开证据</td><td><span class="verdict v-mid">部分</span></td></tr>
+          <tr><td>代理问题</td><td>护理员要「少写」，机构要「可追溯」，家属要「别吓我」，三者目标不一致，所以需要人工门</td><td><span class="verdict v-ok">已用</span></td></tr>
+          <tr><td>反脆弱</td><td>降级、幂等、退回：每次故障后系统状态更清楚，而不是更乱</td><td><span class="verdict v-ok">已用</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>补四个清单里没有、但这件事需要的模型</h3>
+      <div class="cols-2">
+        <div>
+          <h4>约束理论（TOC）</h4>
+          <p>系统的产出由最慢环节决定。这里是人工复核，不是模型速度。所以优化方向是「减少需要人看的条目」，不是「让模型再快 10 秒」。</p>
+          <h4>排队论</h4>
+          <p>交班时段是尖峰。7 天的记录如果在 18:00–19:00 同时涌入，本地单模型会排队。需要预约式批处理，而不是来一条跑一条。</p>
+        </div>
+        <div>
+          <h4>可靠性工程</h4>
+          <p>单点不是模型，是「没有检查点」。任何一步失败都回到起点，等于没有可靠性。检查点 + 幂等 + 降级是三件套。</p>
+          <h4>合规思维</h4>
+          <p>合规不是法务最后签字，是产品形态的一部分。能不能自动生成处方、能不能把健康数据传出本机，在设计时就决定了。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><div class="brand" style="margin-bottom:10px"><span class="dot"></span>照护流水线</div><p style="margin:0">这一页是分析，不是结论。可执行的部分在试跑页。</p></div>
+    <div><h4>相关</h4><ul><li><a href="trial.html">试跑记录</a></li><li><a href="workbenches.html">20 个工作台</a></li></ul></div>
+    <div><h4>返回</h4><ul><li><a href="index.html">排名总表</a></li><li><a href="sources.html">来源</a></li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

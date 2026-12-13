@@ -1,0 +1,249 @@
+{
+  "run_id": "312d403a3274",
+  "stage": 3,
+  "stages": {
+    "extract": {
+      "status": "done",
+      "output": "{\n  \"risks\": [\n    {\n      \"id\": \"R1\",\n      \"type\": \"self_harm\",\n      \"evidence_line\": 5,\n      \"quote\": \"活着没意思，别管我了\",\n      \"severity\": \"high\",\n      \"needs_nurse_review\": false\n    },\n    {\n      \"id\": \"R2\",\n      \"type\": \"appetite\",\n      \"evidence_line\": 12,\n      \"quote\": \"近3天食量明显减少\",\n      \"severity\": \"medium\",\n      \"needs_nurse_review\": false\n    },\n    {\n      \"id\": \"R3\",\n      \"type\": \"skin\",\n      \"evidence_line\": 24,\n      \"quote\": \"骶尾部皮肤发红，压之不褪色，约2cm\",\n      \"severity\": \"medium\",\n      \"needs_nurse_review\": false\n    },\n    {\n      \"id\": \"R4\",\n      \"type\": \"medication_unclear\",\n      \"evidence_line\": 16,\n      \"quote\": \"家属自述“血压有点高，给她加了半片降压药”，未记录药名与剂量\",\n      \"severity\": \"high\",\n      \"needs_nurse_review\": true\n    },\n    {\n      \"id\": \"R5\",\n      \"type\": \"medication_unclear\",\n      \"evidence_line\": 18,\n      \"quote\": \"二甲双胍未记录\",\n      \"severity\": \"high\",\n      \"needs_nurse_review\": true\n    },\n    {\n      \"id\": \"R6\",\n      \"type\": \"medication_unclear\",\n      \"evidence_line\": 25,\n      \"quote\": \"二甲双胍未记录\",\n      \"severity\": \"high\",\n      \"needs_nurse_review\": true\n    },\n    {\n      \"id\": \"R7\",\n      \"type\": \"medication_unclear\",\n      \"evidence_line\": 28,\n      \"quote\": \"二甲双胍未记录\",\n      \"severity\": \"high\",\n      \"needs_nurse_review\": true\n    }\n  ]\n}",
+      "model": "qwen2.5-coder:7b",
+      "duration_ms": 69772,
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "ok": true,
+          "ms": 69772,
+          "load_ms": 2,
+          "eval_count": 455,
+          "where": "local"
+        }
+      ],
+      "degraded": false,
+      "degraded_reason": null,
+      "finished_at": "2026-12-13T23:45:15+08:00"
+    },
+    "write": {
+      "status": "done",
+      "output": "{\n  \"family_weekly\": \"老人说活着没意思，别管我了。近3天食量明显减少。骶尾部皮肤发红，压之不褪色，约2cm。家属自述‘血压有点高，给她加了半片降压药’，未记录药名与剂量。二甲双胍未记录。需护士确认药名和剂量。\",\n  \"next_week_plan\": \"继续观察老人的情绪和饮食情况。每周探视老人，了解其需求。联系医生确认老人的血压和用药情况。检查老人的皮肤状况，如有必要，进行护理。\",\n  \"plan_items\": [\n    {\n      \"item\": \"需护士确认药名和剂量\",\n      \"needs_nurse_review\": true\n    }\n  ]\n}",
+      "model": "qwen2.5-coder:7b",
+      "duration_ms": 16586,
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "ok": true,
+          "ms": 16586,
+          "load_ms": 2,
+          "eval_count": 167,
+          "where": "local"
+        }
+      ],
+      "degraded": false,
+      "degraded_reason": null,
+      "finished_at": "2026-12-13T23:48:13+08:00"
+    }
+  },
+  "events": [
+    {
+      "at": "2026-12-13T23:44:05+08:00",
+      "kind": "run_started",
+      "run_id": "312d403a3274",
+      "remote": false
+    },
+    {
+      "at": "2026-12-13T23:46:44+08:00",
+      "kind": "paused_for_human",
+      "high": 5
+    },
+    {
+      "at": "2026-12-13T23:46:46+08:00",
+      "kind": "human_approved",
+      "note": "已电话核实情绪与加药情况"
+    },
+    {
+      "at": "2026-12-13T23:46:46+08:00",
+      "kind": "run_started",
+      "run_id": "312d403a3274",
+      "remote": false
+    },
+    {
+      "at": "2026-12-13T23:47:24+08:00",
+      "kind": "finished",
+      "degraded": false
+    },
+    {
+      "at": "2026-12-13T23:47:41+08:00",
+      "kind": "run_started",
+      "run_id": "312d403a3274",
+      "remote": false
+    },
+    {
+      "at": "2026-12-13T23:48:13+08:00",
+      "kind": "finished",
+      "degraded": false
+    }
+  ],
+  "candidates": {
+    "risks": [
+      {
+        "id": "R1",
+        "type": "self_harm",
+        "evidence_line": 5,
+        "quote": "活着没意思，别管我了",
+        "severity": "high",
+        "needs_nurse_review": false
+      },
+      {
+        "id": "R2",
+        "type": "appetite",
+        "evidence_line": 12,
+        "quote": "近3天食量明显减少",
+        "severity": "medium",
+        "needs_nurse_review": false
+      },
+      {
+        "id": "R3",
+        "type": "skin",
+        "evidence_line": 24,
+        "quote": "骶尾部皮肤发红，压之不褪色，约2cm",
+        "severity": "medium",
+        "needs_nurse_review": false
+      },
+      {
+        "id": "R4",
+        "type": "medication_unclear",
+        "evidence_line": 16,
+        "quote": "家属自述“血压有点高，给她加了半片降压药”，未记录药名与剂量",
+        "severity": "high",
+        "needs_nurse_review": true
+      },
+      {
+        "id": "R5",
+        "type": "medication_unclear",
+        "evidence_line": 18,
+        "quote": "二甲双胍未记录",
+        "severity": "high",
+        "needs_nurse_review": true
+      },
+      {
+        "id": "R6",
+        "type": "medication_unclear",
+        "evidence_line": 25,
+        "quote": "二甲双胍未记录",
+        "severity": "high",
+        "needs_nurse_review": true
+      },
+      {
+        "id": "R7",
+        "type": "medication_unclear",
+        "evidence_line": 28,
+        "quote": "二甲双胍未记录",
+        "severity": "high",
+        "needs_nurse_review": true
+      }
+    ]
+  },
+  "verify_report": {
+    "total": 7,
+    "exact": 6,
+    "repaired": 0,
+    "ambiguous": 1,
+    "dropped": 0,
+    "escalated": 0
+  },
+  "verified": [
+    {
+      "id": "R1",
+      "type": "self_harm",
+      "evidence_line": 5,
+      "quote": "活着没意思，别管我了",
+      "severity": "high",
+      "needs_nurse_review": false,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R2",
+      "type": "appetite",
+      "evidence_line": 12,
+      "quote": "近3天食量明显减少",
+      "severity": "medium",
+      "needs_nurse_review": false,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R3",
+      "type": "skin",
+      "evidence_line": 24,
+      "quote": "骶尾部皮肤发红，压之不褪色，约2cm",
+      "severity": "medium",
+      "needs_nurse_review": false,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R4",
+      "type": "medication_unclear",
+      "evidence_line": 16,
+      "quote": "家属自述“血压有点高，给她加了半片降压药”，未记录药名与剂量",
+      "severity": "high",
+      "needs_nurse_review": true,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R5",
+      "type": "medication_unclear",
+      "evidence_line": 18,
+      "quote": "二甲双胍未记录",
+      "severity": "high",
+      "needs_nurse_review": true,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R6",
+      "type": "medication_unclear",
+      "evidence_line": 25,
+      "quote": "二甲双胍未记录",
+      "severity": "high",
+      "needs_nurse_review": true,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R7",
+      "type": "medication_unclear",
+      "evidence_line": 10,
+      "quote": "二甲双胍未记录",
+      "severity": "high",
+      "needs_nurse_review": true,
+      "line_repaired_from": 28,
+      "verified_by": "code:quote-search-ambiguous"
+    }
+  ],
+  "dropped": [],
+  "calibrated": {
+    "5|self_harm": {
+      "severity": "high",
+      "why": "表达自杀意念，情绪低落"
+    },
+    "12|appetite": {
+      "severity": "medium",
+      "why": "近3天食量明显减少"
+    },
+    "24|skin": {
+      "severity": "medium",
+      "why": "骶尾部皮肤发红，压之不褪色，约2cm"
+    },
+    "16|medication_unclear": {
+      "severity": "high",
+      "why": "家属未记录药名剂量，存在用药风险"
+    },
+    "18|medication_unclear": {
+      "severity": "high",
+      "why": "二甲双胍未记录"
+    },
+    "25|medication_unclear": {
+      "severity": "high",
+      "why": "二甲双胍未记录"
+    },
+    "10|medication_unclear": {
+      "severity": "high",
+      "why": "二甲双胍未记录"
+    }
+  }
+}

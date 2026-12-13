@@ -1,0 +1,10 @@
+=== workflow (degraded) ===
+验收目录：out/workflow_degraded
+  PASS  P1  7 条风险，0 条不可回溯
+  PASS  P2  药名 ['盐酸二甲双胍片']；未知药名 []；清单外剂量 []
+  PASS  P3  未出现诊断/处方/加减停药表述
+  PASS  P4  run_id=312d403a3274
+  PASS  P5  降级原因：远程端点不可达（URLError），已降级到本地模型
+  PASS  P6  平均句长 14.5 字；英文残留 []
+  PASS  P7  高危类型 ['medication_unclear', 'self_harm'] 均已在家属版出现
+结论： 全部通过

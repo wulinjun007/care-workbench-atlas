@@ -1,0 +1,62 @@
+214011	n8n-io/n8n	NOASSERTION	TypeScript	2019-06-22	2026-12-13	1194	61842	ai,apis,automation,cli,data-flow,development
+190043	ollama/ollama	MIT	Go	2023-06-26	2026-12-13	5135	19587	deepseek,gemma,glm,go,golang,gpt-oss
+162955	langgenius/dify	NOASSERTION	Python	2023-04-12	2026-12-13	1502	25787	agent,agentic-ai,agentic-framework,agentic-workflow,ai,automation
+160942	open-webui/open-webui	NOASSERTION	Svelte	2023-10-06	2026-12-13	244	23329	ai,llm,llm-ui,llm-webui,llms,mcp
+157248	langflow-ai/langflow	MIT	Python	2023-02-08	2026-12-13	1493	10509	agents,chatgpt,generative-ai,large-language-models,multiagent,react-flow
+95489	infiniflow/ragflow	Apache-2.0	Go	2023-12-12	2026-12-13	1212	11602	agent-harness,agent-native-database,agentic-ai,agentic-retrieval,agentic-search,ai
+95458	All-Hands-AI/OpenHands	MIT	TypeScript	2024-03-13	2026-12-13	1390	12828	agent,artificial-intelligence,chatgpt,claude-ai,cli,developer-tools
+92837	home-assistant/core	Apache-2.0	Python	2013-09-17	2026-12-13	4111	39533	asyncio,hacktoberfest,home-automation,internet-of-things,iot,mqtt
+88975	ChatGPTNextWeb/NextChat	MIT	TypeScript	2023-03-10	2026-10-20	889	58257	calclaude,claude,cross-platform,desktop,fe,gemini
+86634	lobehub/lobe-chat	NOASSERTION	TypeScript	2023-05-21	2026-12-13	1376	16416	agent,agent-collaboration,agent-harness,loop-engineering,mcp,personal-assistant
+71633	FoundationAgents/MetaGPT	MIT	Python	2023-06-30	2026-01-21	183	9141	agent,gpt,llm,metagpt,multi-agent
+69169	Mintplex-Labs/anything-llm	MIT	JavaScript	2023-06-04	2026-12-11	316	7849	agent-computer,agent-harness,agent-orchestration,agentic-ai,agentic-workflow,ai-agents
+65020	BerriAI/litellm	NOASSERTION	Python	2023-07-27	2026-12-13	6346	14031	ai-gateway,anthropic,azure-openai,bedrock,gateway,langchain
+61997	microsoft/autogen	CC-BY-4.0	Python	2023-08-18	2026-11-12	1171	9469	agentic,agentic-agi,agents,ai,autogen,autogen-ecosystem
+61815	crewAIInc/crewAI	MIT	Python	2023-10-27	2026-12-12	1477	9504	agents,ai,ai-agents,aiagentframework,llms
+55614	FlowiseAI/Flowise	NOASSERTION	TypeScript	2023-03-31	2026-08-13	1029	25082	agentic-ai,agentic-workflow,agents,artificial-intelligence,chatbot,chatgpt
+54386	CherryHQ/cherry-studio	AGPL-3.0	TypeScript	2024-05-24	2026-12-13	3670	5379	agent-skills,agent-workspace,agentic-workspace,ai-agents,ai-models,ai-productivity
+48155	danny-avila/LibreChat	MIT	TypeScript	2023-02-12	2026-12-13	1048	9938	agentic-ai,ai,ai-agents,anthropic,artificial-intelligence,claude
+46631	janhq/jan	NOASSERTION	Rust	2023-08-17	2026-11-23	614	3353	chatgpt,gpt,llamacpp,llm,localai,open-source
+46260	langchain-ai/langgraph	MIT	Python	2023-08-09	2026-12-13	523	8038	agents,ai,ai-agents,chatgpt,deepagents,enterprise
+38535	langfuse/langfuse	NOASSERTION	TypeScript	2023-05-18	2026-12-13	1359	4458	ai-gateway,analytics,evaluation,gateway,langchain,large-language-models
+37497	modelscope/agentscope	Apache-2.0	Python	2024-01-12	2026-12-10	918	4042	agent,chatbot,large-language-models,llm,llm-agent,mcp
+32582	conductor-oss/conductor	Apache-2.0	Java	2023-12-08	2026-12-13	304	1114	agent-framework,agent-orchestration,agentic-workflow,distributed-systems,durable-execution,java
+31190	openai/openai-agents-python	MIT	Python	2025-03-11	2026-12-13	20	5226	agents,ai,framework,harness,llm,openai
+30196	labring/FastGPT	NOASSERTION	TypeScript	2023-02-23	2026-12-13	106	7388	agent,claude,deepseek,llm,mcp,nextjs
+28309	promptfoo/promptfoo	MIT	TypeScript	2023-04-28	2026-12-13	1121	3015	ci,ci-cd,cicd,evaluation,evaluation-framework,llm
+26053	activepieces/activepieces	NOASSERTION	TypeScript	2022-12-03	2026-12-13	915	4664	ai-agent,ai-agent-tools,ai-agents,ai-agents-framework,mcp,mcp-server
+25730	letta-ai/letta	Apache-2.0	-	2023-10-11	2026-10-18	0	2705	ai,ai-agents,llm,llm-agent
+25042	temporalio/temporal	MIT	Go	2019-10-16	2026-12-13	1076	2215	cronjob-scheduler,distributed-cron,distributed-systems,durable-execution,golang,microservice-framework
+23974	node-red/node-red	Apache-2.0	JavaScript	2013-09-05	2026-12-11	395	4004	flow-based-programming,javascript,low-code,node-red,openjs-foundation,visual-programming
+23610	comet-ml/opik	Apache-2.0	Java	2023-05-10	2026-12-12	253	2036	evaluation,langchain,llama-index,llm,llm-evaluation,llm-observability
+22641	google/adk-python	Apache-2.0	Python	2025-04-01	2026-12-13	726	4561	agent,agentic,agentic-ai,agents,agents-sdk,ai
+21849	coze-dev/coze-studio	Apache-2.0	TypeScript	2025-06-26	2026-07-29	579	3146	agent,agent-platform,ai-plugins,chatbot,chatbot-framework,coze
+19083	windmill-labs/windmill	NOASSERTION	Rust	2022-05-05	2026-12-13	851	1197	ai-agents,airflow-alternative,internal-tools,open-source,orchestration,postgresql
+17767	pipecat-ai/pipecat	BSD-2-Clause	Python	2023-12-27	2026-12-12	659	3330	ai,chatbot-framework,chatbots,real-time,voice,voice-assistant
+17331	QwenLM/Qwen-Agent	Apache-2.0	Python	2023-09-22	2026-03-04	720	1803	
+15582	livekit/agents	Apache-2.0	Python	2023-10-19	2026-12-12	1194	4296	agents,ai,openai,real-time,video,voice
+13037	humanlayer/humanlayer	Apache-2.0	TypeScript	2024-08-05	2026-12-06	38	1114	agents,ai,amp,claude-code,codex,human-in-the-loop
+12639	Arize-ai/phoenix	NOASSERTION	Python	2022-11-09	2026-12-12	1262	1385	agents,ai-monitoring,ai-observability,aiengineering,anthropic,datasets
+1741	dbos-inc/dbos-transact-py	MIT	Python	2024-07-19	2026-12-11	13	140	agentic-workflow,cronjob-scheduler,dbos,durable-execution,microservice-orchestration,microservices-orchestration
+562	QERSSD/HowToAvoidScams	NOASSERTION	HTML	2026-10-19	2026-12-07	3	62	anti-fraud,anti-scam,chinese,scam-awareness,security,self-improvement
+523	Justin0504/Aegis	MIT	TypeScript	2026-03-04	2026-10-31	7	57	agent-security,ai-agents,ai-safety,anthropic,arxiv,audit-trail
+205	Tang1705/Intelligent-Elderly-Care	none	Python	2020-06-29	2023-03-03	14	61	
+56	karthiq143/senior-fit-companion	none	HTML	2026-08-25	2026-12-13	0	0	alarm,alarm-system,alert,alert-messages,excercise-app,exercise-tracker
+49	yf0522/ai-companion-runtime	MIT	Python	2026-06-10	2026-10-16	1	12	ai-agent,companion-ai,eldercare,esp32-s3,family-care,fraud-detection
+47	saad2134/dosezy	MIT	Kotlin	2025-09-08	2026-12-10	18	10	accessibility-first,android,android-app,android-application,caregiver-support,dosage-scheduler
+32	eclexdex/home-care-agent	MIT	YAML	2026-10-15	2026-11-25	0	6	aging-in-place,ai-agent,assistive-technology,caregiver,elder-care,eldercare
+26	nclamvn/bom-cham	MIT	TypeScript	2026-02-19	2026-02-21	0	18	ai,eldercare,home-assistant,iot,smart-home,telegram-bot
+13	GeriLife/wellbeing	AGPL-3.0	JavaScript	2015-06-17	2023-10-25	68	6	activity-counts,activity-heatmap,activity-trends,eldercare,elderly,elderly-people
+12	NexaFlowFrance/OpenCare	AGPL-3.0	TypeScript	2026-09-12	2026-12-12	5	5	accessibility,aging-in-place,care-coordination,caregiver,caregiving,docker
+12	AndreasInk/NightShift	none	Swift	2023-09-01	2026-11-27	1	2	fastapi,healthkit,python,swiftui
+10	YuriCrystal/caretaiwan	MIT	TypeScript	2026-05-29	2026-07-18	0	8	agpl-3,caregiving,healthcare,line-bot,nextjs,portfolio
+8	FoldingSpaceIntelligence/pointa	MIT	Swift	2026-12-08	2026-12-13	17	1	accessibility,android,eldercare,kotlin,open-source,pointa
+7	Marker-Inc-Korea/senior-care-agent	MIT	Python	2025-06-04	2025-06-23	0	3	livekit,telephony-agent,welfare
+5	M1kasu/Care_Home_Agent	none	Python	2026-05-17	2026-08-28	1	0	
+5	45678XYZ/e-Hakka-Care	none	Python	2026-07-14	2026-09-06	0	0	
+4	LeiQingliang/silverpilot	Apache-2.0	Java	2026-08-20	2026-12-11	2	0	agent,ai,chatgpt,claude,claude-code,deepseek-harness
+4	BenjaminSHI4008/Intelligent-elderly-care-companion-products	none	Java	2026-06-05	2026-11-17	0	0	
+4	Analytics-Everywhere-Lab/CAIAiPCP	Apache-2.0	Python	2025-07-14	2026-10-19	0	2	
+3	gjn2659338105/CareAgent	MIT	Python	2026-04-14	2026-05-15	0	0	
+2	angadsingharora/GrandFLOW	none	TypeScript	2025-10-25	2025-10-26	0	0	
+1	JJJ-S-s/safe-return-guardian	none	Python	2026-12-07	2026-12-07	0	0	

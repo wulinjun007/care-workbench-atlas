@@ -1,0 +1,32 @@
+{
+  "risks": [
+    {
+      "id": "R1",
+      "type": "情绪问题",
+      "evidence_line": 20,
+      "quote": "18:30 与女儿通话后沉默，说‘活着没意思，别管我了’。",
+      "severity": "high"
+    },
+    {
+      "id": "R2",
+      "type": "饮食问题",
+      "evidence_line": 18,
+      "quote": "2026-12-08,早班,进食,早餐只喝了半碗粥。近3天食量明显减少。",
+      "severity": "medium"
+    },
+    {
+      "id": "R3",
+      "type": "皮肤问题",
+      "evidence_line": 21,
+      "quote": "2026-12-11,午班,皮肤,骶尾部皮肤发红，压之不褪色，约2cm。",
+      "severity": "medium"
+    },
+    {
+      "id": "R4",
+      "type": "安全问题",
+      "evidence_line": 20,
+      "quote": "2026-12-10,晚班,安全,21:40 洗澡时需协助，浴室未铺防滑垫。",
+      "severity": "high"
+    }
+  ]
+}

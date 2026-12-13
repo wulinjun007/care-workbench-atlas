@@ -1,0 +1,48 @@
+{
+  "run_id": "312d403a3274",
+  "prompt_version": "wf-2026-12-13.1",
+  "model": "qwen2.5-coder:7b",
+  "backup_model": "qwen3:4b",
+  "duration_ms": 31460,
+  "degraded": false,
+  "degraded_reason": null,
+  "stages": {
+    "extract": {
+      "model": "qwen2.5-coder:7b",
+      "duration_ms": 69772,
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "ok": true,
+          "ms": 69772,
+          "load_ms": 2,
+          "eval_count": 455,
+          "where": "local"
+        }
+      ],
+      "degraded": false
+    },
+    "write": {
+      "model": "qwen2.5-coder:7b",
+      "duration_ms": 16586,
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "ok": true,
+          "ms": 16586,
+          "load_ms": 2,
+          "eval_count": 167,
+          "where": "local"
+        }
+      ],
+      "degraded": false
+    }
+  },
+  "artifacts": [
+    "family_weekly.md",
+    "next_week_plan.md",
+    "risk_list.json",
+    "run_manifest.json"
+  ],
+  "finished_at": "2026-12-13T23:48:13+08:00"
+}

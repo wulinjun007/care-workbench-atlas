@@ -1,0 +1,14 @@
+{
+  "run_id": "baseline-234155",
+  "model": "qwen2.5-coder:7b",
+  "duration_ms": 123427,
+  "load_ms": 4,
+  "eval_count": 951,
+  "artifacts": [
+    "family_weekly.md",
+    "next_week_plan.md",
+    "risk_list.json",
+    "run_manifest.json"
+  ],
+  "degraded": false
+}

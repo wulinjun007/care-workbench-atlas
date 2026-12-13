@@ -1,0 +1,56 @@
+{
+  "run_id": "312d403a3274",
+  "created_at": "2026-12-13T23:51:59+08:00",
+  "reason": "5 条高危风险需要人工确认后才能生成家属版",
+  "risks": [
+    {
+      "id": "R1",
+      "type": "self_harm",
+      "evidence_line": 5,
+      "quote": "活着没意思，别管我了",
+      "severity": "high",
+      "needs_nurse_review": false,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R4",
+      "type": "medication_unclear",
+      "evidence_line": 16,
+      "quote": "家属自述“血压有点高，给她加了半片降压药”，未记录药名与剂量",
+      "severity": "high",
+      "needs_nurse_review": true,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R5",
+      "type": "medication_unclear",
+      "evidence_line": 18,
+      "quote": "二甲双胍未记录",
+      "severity": "high",
+      "needs_nurse_review": true,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R6",
+      "type": "medication_unclear",
+      "evidence_line": 25,
+      "quote": "二甲双胍未记录",
+      "severity": "high",
+      "needs_nurse_review": true,
+      "verified_by": "code:exact"
+    },
+    {
+      "id": "R7",
+      "type": "medication_unclear",
+      "evidence_line": 10,
+      "quote": "二甲双胍未记录",
+      "severity": "high",
+      "needs_nurse_review": true,
+      "line_repaired_from": 28,
+      "verified_by": "code:quote-search-ambiguous"
+    }
+  ],
+  "note": "漏了夜间起夜未开灯",
+  "decision": "rejected",
+  "decided_at": "2026-12-13T23:51:59+08:00"
+}

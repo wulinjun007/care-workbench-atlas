@@ -1,0 +1,54 @@
+{
+  "run_id": "312d403a3274",
+  "prompt_version": "wf-2026-12-13.1",
+  "model": "qwen2.5-coder:7b",
+  "backup_model": "qwen3:4b",
+  "duration_ms": 63962,
+  "degraded": true,
+  "degraded_reason": "远程端点不可达（URLError），已降级到本地模型",
+  "stages": {
+    "extract": {
+      "model": "qwen2.5-coder:7b",
+      "duration_ms": 36875,
+      "attempts": [
+        {
+          "model": "remote",
+          "ok": false,
+          "error": "<urlopen error [Errno 61] Connection refused>",
+          "where": "remote"
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "ok": true,
+          "ms": 36875,
+          "load_ms": 2,
+          "eval_count": 455,
+          "where": "local"
+        }
+      ],
+      "degraded": true
+    },
+    "write": {
+      "model": "qwen2.5-coder:7b",
+      "duration_ms": 12394,
+      "attempts": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "ok": true,
+          "ms": 12394,
+          "load_ms": 1,
+          "eval_count": 167,
+          "where": "local"
+        }
+      ],
+      "degraded": false
+    }
+  },
+  "artifacts": [
+    "family_weekly.md",
+    "next_week_plan.md",
+    "risk_list.json",
+    "run_manifest.json"
+  ],
+  "finished_at": "2026-12-13T23:49:19+08:00"
+}

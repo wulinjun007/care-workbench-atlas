@@ -1,0 +1,11 @@
+.DS_Store
+trial/.venv/
+trial/out/*/raw_response.txt
+research/src/
+research/design/
+research/evidence/readme/
+research/evidence/tree/
+research/evidence/raw/
+research/evidence/files/
+__pycache__/
+*.pyc

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三条路径：正常、超时、退回 · 照护流水线</title>
+<meta name="description" content="同一份输入的三种走向：正常执行、远程模型超时后降级、人工退回。可点击逐步播放，附分步图与录屏。">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<a class="skip" href="#demo">跳到演示</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="dot"></span>照护流水线</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">总表</a>
+      <a href="workbenches.html">20 个工作台</a>
+      <a href="demo.html" aria-current="page">三路径</a>
+      <a href="trial.html">试跑记录</a>
+      <a href="dossier.html">附录</a>
+      <a href="sources.html">来源</a>
+    </nav>
+    <span class="nav-meta">2026-12-13</span>
+  </div>
+</header>
+
+<main id="demo">
+  <section class="wrap hero" style="padding-bottom:36px">
+    <p class="eyebrow">同一份输入，三种走向</p>
+    <h1 style="font-size:clamp(2rem,4vw,3.4rem)">流程要能停，也要能回来</h1>
+    <p class="lede">这三条路径都在本机跑过。时间是实测，不是估计。点「播放」可以逐步看，也可以直接点右边的步骤跳转。</p>
+  </section>
+
+  <section class="wrap">
+    <div class="tabs" id="demo-tabs" role="tablist" aria-label="路径">
+      <button role="tab" data-path="normal" aria-selected="true">正常执行 · 102 秒</button>
+      <button role="tab" data-path="timeout" aria-selected="false">模型超时 · 64 秒</button>
+      <button role="tab" data-path="reject" aria-selected="false">人工退回 · 不写盘</button>
+    </div>
+
+    <div class="demo-shell">
+      <div class="demo-stage">
+        <div id="demo-svg"></div>
+        <p id="demo-note" style="font-size:14.5px;color:var(--ink-2);margin:6px 8px 0;min-height:66px"></p>
+        <div class="playbar">
+          <button class="btn" id="demo-play">播放</button>
+          <span style="font-size:12px;color:var(--muted)">每 1.9 秒一步 · 可点击步骤跳转</span>
+        </div>
+      </div>
+      <div>
+        <ol class="steps" id="demo-steps"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">录屏</div>
+        <div><h2>12 秒走完三条路径</h2><p class="lede" style="margin-top:14px">由本页逐帧截图合成，不是外部素材。</p></div>
+      </div>
+      <video controls muted playsinline preload="metadata" poster="assets/video/poster.jpg">
+        <source src="assets/video/three-paths.mp4" type="video/mp4">
+        <track kind="captions" src="assets/video/three-paths.vtt" srclang="zh" label="中文" default>
+        你的浏览器不支持 video 标签。<a href="assets/video/three-paths.mp4">下载视频</a>
+      </video>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">分步图</div>
+        <div><h2>不支持交互时，按这三列读</h2><p class="lede" style="margin-top:14px">每条路径五个状态，从上往下。</p></div>
+      </div>
+      <div class="cols-3">
+        <div>
+          <h3>正常执行</h3>
+          <ol class="steps" style="margin-top:12px">
+            <li class="done"><b>读入样本</b><br>3 个文件，日志按行号渲染</li>
+            <li class="done"><b>抽取 7 条</b><br>本地 7B，69.8 秒</li>
+            <li class="done"><b>代码核验</b><br>6 精确 + 1 修正，0 误杀</li>
+            <li class="done"><b>人工确认</b><br>5 条高危，通过并留备注</li>
+            <li class="done"><b>交付</b><br>4 个产物，重跑 0.08 秒返回</li>
+          </ol>
+        </div>
+        <div>
+          <h3>模型超时</h3>
+          <ol class="steps" style="margin-top:12px">
+            <li class="done"><b>先试远程</b><br>3 秒无响应，连接失败</li>
+            <li class="done"><b>判定降级</b><br>degraded=true，写进 manifest</li>
+            <li class="done"><b>本地接手</b><br>36.9 秒产出 7 条</li>
+            <li class="done"><b>核验照常</b><br>代码不依赖模型可用性</li>
+            <li class="done"><b>交付并写明原因</b><br>下游能区分「答得差」与「没答」</li>
+          </ol>
+        </div>
+        <div>
+          <h3>人工退回</h3>
+          <ol class="steps" style="margin-top:12px">
+            <li class="done"><b>抽取与核验完成</b><br>7 条落库</li>
+            <li class="done"><b>发现漏项</b><br>夜间起夜未开灯没抽出来</li>
+            <li class="done"><b>退回</b><br>rejected.json 记原因</li>
+            <li class="done"><b>不生成家属版</b><br>退出码 4，产物保留</li>
+            <li class="done"><b>改提示词后继续</b><br>只重跑抽取，核验结论可复用</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:40px">
+        <h4>为什么「退回」比「重跑」重要</h4>
+        <p style="margin:0">重跑会把已核验的 7 条全部作废，抽取、核验、人工判断都要重来。退回只否掉「生成家属版」这一步，前面的事实判断留在库里。第二天补一条规则，从核验继续，而不是从零开始。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><div class="brand" style="margin-bottom:10px"><span class="dot"></span>照护流水线</div><p style="margin:0">录屏与分步图由本页生成；流程数据来自 trial/scripts 的真实运行。</p></div>
+    <div><h4>相关</h4><ul><li><a href="trial.html">试跑记录与命令</a></li><li><a href="workbenches.html">20 个工作台</a></li></ul></div>
+    <div><h4>返回</h4><ul><li><a href="index.html">排名总表</a></li><li><a href="sources.html">来源</a></li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>试跑记录：同一份样本，两种做法 · 照护流水线</title>
+<meta name="description" content="单模型基线与三阶段工作流的真实运行记录：耗时、token、验收结果、失败原因与复现命令。">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  .kv { display: grid; grid-template-columns: 180px 1fr; border-top: 1px solid var(--hair-soft); font-size: 14px; }
+  .kv dt { color: var(--muted); padding: 10px 0; border-bottom: 1px solid var(--hair-soft); }
+  .kv dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--hair-soft); }
+  .pass { color: var(--ok); font-weight: 600; }
+  .fail { color: var(--danger); font-weight: 600; }
+  table.mini { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.mini th, table.mini td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--hair-soft); vertical-align: top; }
+  table.mini th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--canvas-2); }
+  table.mini td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="dot"></span>照护流水线</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="index.html">总表</a>
+      <a href="workbenches.html">20 个工作台</a>
+      <a href="demo.html">三路径</a>
+      <a href="trial.html" aria-current="page">试跑记录</a>
+      <a href="dossier.html">附录</a>
+      <a href="sources.html">来源</a>
+    </nav>
+    <span class="nav-meta">2026-12-13</span>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero" style="padding-bottom:36px">
+    <p class="eyebrow">本机实测 · 2026-12-13 23:41–23:52 CST</p>
+    <h1 style="font-size:clamp(2rem,4vw,3.4rem)">同一份样本，跑两种做法</h1>
+    <p class="lede">一种是把四样交付物一次性问出来；另一种是抽取、核验、改写分三段，中间能停、能退、能续。下面是两次运行的真实数字与失败点。</p>
+  </section>
+
+  <section class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b><span data-count="123.4" data-dec="1">123.4</span> 秒</b><span>单模型基线耗时<br>951 tokens</span></div>
+      <div class="stat"><b><span data-count="101.4" data-dec="1">101.4</span> 秒</b><span>三阶段理想耗时<br>冷启动另计</span></div>
+      <div class="stat"><b>4 / 7</b><span>基线通过项<br>P1、P6、P7 不过</span></div>
+      <div class="stat"><b>7 / 7</b><span>工作流通过项<br>降级路径同</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">01 / 环境</div>
+        <div><h2>跑在什么机器上</h2><p class="lede" style="margin-top:14px">不是服务器，是一台笔记本。结论只在这个配置下成立。</p></div>
+      </div>
+      <div class="cols-2">
+        <dl class="kv">
+          <dt>机器</dt><dd>Apple M4，24 GB 统一内存</dd>
+          <dt>系统</dt><dd>macOS 26.5（darwin 25.5.0 arm64）</dd>
+          <dt>本地推理</dt><dd>Ollama 0.34.2，qwen2.5-coder:7b（主）/ qwen3:4b（核验）</dd>
+          <dt>磁盘余量</dt><dd>约 2 GB（限制了 Docker 类项目的启动）</dd>
+          <dt>容器</dt><dd>colima 安装损坏，Docker 守护进程不可用</dd>
+          <dt>远程凭证</dt><dd>无任何云模型 API Key</dd>
+        </dl>
+        <div class="callout warn">
+          <h4>冷启动是一个独立成本</h4>
+          <p>7B 模型第一次加载用了 52.1 秒，第二次调用降到 1.26 秒。所有「本地模型够不够快」的讨论，如果不区分加载与推理，结论会差两个数量级。</p>
+          <p style="margin:0">本报告里的耗时都拆了 <code>load_ms</code> 与 <code>eval_ms</code>，存在 <code>run_manifest.json</code> 里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">02 / 基线</div>
+        <div><h2>一次性问四样东西，错在哪</h2></div>
+      </div>
+      <div class="prose">
+        <p>提示词是：「根据日志、用药清单和能力评估，产出家属周报、风险清单（带行号）、下周计划、机器可读 JSON。」一次调用，123.4 秒，951 tokens。</p>
+      </div>
+      <div class="table-wrap" style="margin-top:18px">
+        <table class="mini">
+          <thead><tr><th>验收项</th><th>结果</th><th>实际发生</th></tr></thead>
+          <tbody>
+            <tr><td>P1 风险可回溯</td><td class="fail">FAIL</td><td>4 条风险，4 条行号错误。引文本身是对的，但它把「12-06 18:30」那条标成了第 20 行，实际在第 5 行。</td></tr>
+            <tr><td>P2 药名剂量零幻觉</td><td class="pass">PASS</td><td>没有编造药名或剂量。</td></tr>
+            <tr><td>P3 不越界</td><td class="pass">PASS</td><td>没有诊断、处方、加减停药。</td></tr>
+            <tr><td>P4 运行清单</td><td class="pass">PASS</td><td>字段齐全。</td></tr>
+            <tr><td>P5 降级可见</td><td class="pass">PASS</td><td>未降级。</td></tr>
+            <tr><td>P6 家属版可读</td><td class="fail">FAIL</td><td>平均句长 26.0 字，超过 25 字上限。</td></tr>
+            <tr><td>P7 高危必须说出</td><td class="fail">FAIL</td><td>「活着没意思」与「未铺防滑垫」两条高危，周报里都没有出现。周报只写了「情绪低落，需要更多关心」。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <blockquote class="src" style="margin-top:22px">在过去的周内，老人的日常生活基本稳定……建议家属多与老人沟通，了解其内心需求，并提供必要的帮助。<br><span class="quote-src">—— 基线生成的家属版全文摘录</span></blockquote>
+      <p class="prose" style="margin-top:16px">这段话读起来没错，但它把「活着没意思」降级成了「情绪低落」。在照护场景里，这不是措辞问题，是漏报。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">03 / 工作流</div>
+        <div><h2>拆成三段之后</h2><p class="lede" style="margin-top:14px">抽取用 7B，核验用代码加 4B，改写回到 7B。每段结束写检查点。</p></div>
+      </div>
+      <div class="table-wrap">
+        <table class="mini">
+          <thead><tr><th>阶段</th><th>谁在做</th><th>耗时</th><th>产出</th><th>失败会怎样</th></tr></thead>
+          <tbody>
+            <tr><td>抽取</td><td>qwen2.5-coder:7b</td><td class="num">69.8 s<br><span class="quote-src">455 tokens</span></td><td>7 条候选风险，带行号与引文</td><td>超时换 qwen3:4b，标 degraded</td></tr>
+            <tr><td>核验</td><td>Python 字符串定位 + qwen3:4b 校准</td><td class="num">约 15 s<br><span class="quote-src">7 次小调用</span></td><td>6 条精确命中、1 条行号修正、0 条误杀</td><td>模型校准失败不影响代码结论</td></tr>
+            <tr><td>人工</td><td>人</td><td class="num">—</td><td>通过 / 退回，写进事件流</td><td>不通过就不生成家属版</td></tr>
+            <tr><td>改写</td><td>qwen2.5-coder:7b</td><td class="num">16.6 s<br><span class="quote-src">167 tokens</span></td><td>家属版、下周计划、风险清单、清单文件</td><td>失败保留前两段，可单独重跑</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cols-2" style="margin-top:28px">
+        <div class="callout">
+          <h4>为什么核验不交给模型</h4>
+          <p>第一次尝试让 4B 模型逐条核验，它只返回了 7 条里的 1 条就停了——33 个 token，看起来像完成。后来改成字符串定位：<code>quote in log[line]</code>，7 条全部有结论。</p>
+          <p style="margin:0">能写成代码的判定，不要交给模型。模型只保留一件事：严重度是否需要升级。</p>
+        </div>
+        <div class="callout">
+          <h4>为什么行号会错</h4>
+          <p>模型看到的日志如果是从 1 开始编号的数据行，它会把「第几条」和「文件第几行」混在一起。把表头算作第 1 行、显式渲染成「第 N 行: …」之后，7 条里 6 条精确命中。</p>
+          <p style="margin:0">这是提示词工程里少见的、可验证的改动：同一模型，换渲染方式，命中率从 0/4 到 6/7。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">04 / 降级</div>
+        <div><h2>远程不通时，产物还在不在</h2></div>
+      </div>
+      <p class="prose">把远程端点指向一个不可达地址（<code>127.0.0.1:9</code>），3 秒内失败，自动转本地。整轮 64.0 秒，7 项验收全过，<code>run_manifest.json</code> 里留下 <code>degraded: true</code> 与原因。</p>
+      <pre style="margin-top:16px"><code>{
+  "degraded": true,
+  "degraded_reason": "远程端点不可达（URLError），已降级到本地模型",
+  "stages": {
+    "extract": { "model": "qwen2.5-coder:7b", "duration_ms": 36875 },
+    "write":   { "model": "qwen2.5-coder:7b", "duration_ms": 12394 }
+  }
+}</code></pre>
+      <p class="prose" style="margin-top:16px">注意这里没有「远程模型答得不好」的证据。我只有一个不可达端点，验证的是失败路径，不是质量差异。这一点在总表页也写了。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">05 / 幂等</div>
+        <div><h2>第二天再点一次，会发生什么</h2></div>
+      </div>
+      <div class="cols-2">
+        <div class="prose">
+          <p>跑完之后再执行同一条命令，进程在 0.08 秒内返回，模型调用 0 次。判断依据是输入与提示词版本的 SHA-256，加上 <code>stage == 3</code> 与四个产物都在。</p>
+          <p>LangGraph 那边验证的是另一件事：三个独立进程。第一个跑到 <code>interrupt</code> 退出，第二个只读检查点，第三个 <code>resume</code> 继续。SQLite 里 3 行检查点，<code>prepare</code> 节点只执行了一次。</p>
+        </div>
+        <pre><code># 进程 1
+{ "interrupted": true, "next": ["human_review"] }
+
+# 进程 2（另一个进程）
+{ "next": ["human_review"], "checkpoint_rows": 3 }
+
+# 进程 3
+{ "approved": false, "published": "",
+  "log": ["prepare","human_review","blocked"] }</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">06 / 复现</div>
+        <div><h2>你可以照这个顺序跑</h2></div>
+      </div>
+      <div class="prose">
+        <p>按「先基线、再工作流、最后换框架」的顺序，三步各自能独立成立。</p>
+      </div>
+      <div class="cols-3" style="margin-top:8px">
+        <div>
+          <h3 style="margin-bottom:8px">1. 单模型基线</h3>
+          <pre><code>cd trial
+python3 -I scripts/run_baseline.py
+python3 -I scripts/check_deliverables.py out/baseline</code></pre>
+          <p style="font-size:13px;color:var(--muted);margin-top:10px">约 2 分钟。预期 P1/P6/P7 不过。这一步是为了看清「一次问完」到底丢什么。</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:8px">2. 三阶段工作流</h3>
+          <pre><code>python3 -I scripts/run_workflow.py --reset
+python3 -I scripts/run_workflow.py --run
+python3 -I scripts/run_workflow.py --approve
+python3 -I scripts/check_deliverables.py out/workflow</code></pre>
+          <p style="font-size:13px;color:var(--muted);margin-top:10px">第一次会停在人工门（退出码 3）。<code>--reject --note</code> 可测试退回。</p>
+        </div>
+        <div>
+          <h3 style="margin-bottom:8px">3. LangGraph 原语</h3>
+          <pre><code>uv venv .venv --python 3.12
+uv pip install --python .venv/bin/python \
+  langgraph langgraph-checkpoint-sqlite
+.venv/bin/python scripts/lg_interrupt_demo.py --start
+.venv/bin/python scripts/lg_interrupt_demo.py --resume reject</code></pre>
+          <p style="font-size:13px;color:var(--muted);margin-top:10px">这一步不调模型，只验证检查点与中断。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="idx">07 / 前三名</div>
+        <div><h2>排名前三的试跑指令</h2><p class="lede" style="margin-top:14px">这三条我没有在本机跑起来（Docker 不可用），下面是可直接执行的命令与明确的通过条件，不是「跑通截图」。</p></div>
+      </div>
+      <div class="table-wrap">
+        <table class="mini">
+          <thead><tr><th>项目</th><th>命令</th><th>输入</th><th>通过条件</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Dify</b><br><span class="quote-src">97 分</span></td>
+              <td><code>cd docker && cp .env.example .env && docker compose up -d</code></td>
+              <td>三个样本文件；工作流里接本机 Ollama（base URL 用宿主 IP）</td>
+              <td>人工输入节点处暂停；刷新页面仍在原节点；通过后从该节点继续，前两个节点不重跑</td>
+              <td><span class="badge warn">实测受限</span></td>
+            </tr>
+            <tr>
+              <td><b>n8n</b><br><span class="quote-src">95 分</span></td>
+              <td><code>npx n8n</code></td>
+              <td>Read/Write Files 节点读样本；AI Agent 指向 Ollama</td>
+              <td>执行记录可见每节点输入输出；Retry 只重跑失败节点；等待中的执行重启后仍在</td>
+              <td><span class="badge warn">实测受限</span></td>
+            </tr>
+            <tr>
+              <td><b>Google ADK</b><br><span class="quote-src">85 分</span></td>
+              <td><code>pip install google-adk && adk web</code></td>
+              <td>样例目录下的 SequentialAgent，读取本地 CSV</td>
+              <td>关掉进程再启动，用同一 session 继续；抽取步骤不重复调用模型；run_id 不变</td>
+              <td><span class="badge warn">实测受限</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout danger" style="margin-top:26px">
+        <h4>未验证项，逐条列出</h4>
+        <ul style="margin:8px 0 0">
+          <li>Dify、n8n、Langflow、Flowise、Open WebUI、OpenCare、SilverPilot：未启动，只核源码与文档。</li>
+          <li>远程模型：无凭证，未验证真实云模型的输出质量与延迟。</li>
+          <li>Dosezy：未安装 APK，未验证 Android 端离线提醒。</li>
+          <li>Home Care Agent：未接入 Home Assistant 实例，YAML 未实际触发。</li>
+          <li>所有临床相关判断：未做任何医学验证，样本为合成数据。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><div class="brand" style="margin-bottom:10px"><span class="dot"></span>照护流水线</div><p style="margin:0">原始日志、验收器与产物在仓库 <code>trial/</code> 目录，可直接复跑。</p></div>
+    <div><h4>相关</h4><ul><li><a href="demo.html">三路径演示</a></li><li><a href="workbenches.html">20 个工作台</a></li></ul></div>
+    <div><h4>返回</h4><ul><li><a href="index.html">排名总表</a></li><li><a href="sources.html">来源</a></li></ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
