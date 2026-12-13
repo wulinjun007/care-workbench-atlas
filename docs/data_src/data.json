@@ -1262,9 +1262,9 @@
    "shots": [
     {
      "src": "assets/shots/langflow.png",
-     "caption": "Langflow 画布（官方 README 图）",
-     "shows": "任务编排",
-     "credit": "langflow-ai/langflow, main"
+     "caption": "Playground 里运行 Agent（官方文档图）",
+     "shows": "执行日志",
+     "credit": "langflow-ai/langflow, cd11f71, docs/static/img/playground-with-agent.png"
     }
    ],
    "trial": {
@@ -2059,7 +2059,7 @@
     {
      "claim": "Ollama 节点在仓库内有独立实现",
      "level": "源码可见",
-     "url": "https://github.com/FlowiseAI/Flowise/tree/9291856/packages/components/nodes/chatmodels/Ollama",
+     "url": "https://github.com/FlowiseAI/Flowise/blob/9291856/packages/components/nodes/chatmodels/ChatOllama/ChatOllama.ts",
      "quote": ""
     },
     {
@@ -2838,14 +2838,7 @@
      ]
     ]
    },
-   "shots": [
-    {
-     "src": "assets/shots/anything.gif",
-     "caption": "AnythingLLM 桌面端（官方 README 动图，体积较大仅作链接）",
-     "shows": "任务编排",
-     "credit": "Mintplex-Labs/anything-llm, README"
-    }
-   ],
+   "shots": [],
    "trial": {
     "cmd": "下载桌面安装包，或 docker run -p 3001:3001 mintplexlabs/anythingllm",
     "input": "把样本三件套上传到一个新工作区",

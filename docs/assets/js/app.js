@@ -62,7 +62,7 @@
       });
       tableBody.innerHTML = list.map((w) => {
         const s = w.scores;
-        return `<tr data-id="${w.id}">
+        return `<tr data-id="${w.id}" tabindex="0" role="link" aria-label="跳到 ${esc(w.name)} 的图解">
           <td class="rank-no">${w.rank}</td>
           <td class="pname">${esc(w.name)}<small>${esc(w.cn)}</small></td>
           <td class="score-cell">${s.total}<span style="color:var(--muted-2);font-weight:400">/100</span></td>
@@ -82,10 +82,16 @@
         const k = th.dataset.key;
         th.setAttribute("aria-sort", k === sortKey ? (dir === -1 ? "descending" : "ascending") : "none");
       });
-      $$("#rank tbody tr").forEach((tr) => tr.addEventListener("click", () => {
+      const jump = (tr) => {
         const el = document.getElementById("p-" + tr.dataset.id);
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }));
+      };
+      $$("#rank tbody tr").forEach((tr) => {
+        tr.addEventListener("click", () => jump(tr));
+        tr.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(tr); }
+        });
+      });
     }
     $$("#rank thead th").forEach((th) => th.addEventListener("click", () => {
       const k = th.dataset.key;
@@ -139,7 +145,7 @@
           <div class="p-side">
             <div class="diagram">
               ${CARE_DIAGRAM.render(w.diagram, { alt: w.name + " 的机制示意" })}
-              <div class="cap"><b>机制示意</b><span>依据 ${esc(w.repo)}@${esc(w.head)} 的源码与文档重绘</span></div>
+              <div class="cap"><b>机制示意<span class="swipe-hint">（可左右滑动）</span></b><span>依据 ${esc(w.repo)}@${esc(w.head)} 的源码与文档重绘</span></div>
             </div>
             <div class="p-pair">
               <div>
@@ -170,10 +176,21 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-copy]");
     if (!b) return;
-    navigator.clipboard.writeText(b.dataset.copy).then(() => {
+    const done = () => {
       const old = b.textContent; b.textContent = "已复制";
       setTimeout(() => { b.textContent = old; }, 1400);
-    });
+    };
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = b.dataset.copy; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.left = "-9999px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { b.textContent = "请手动复制"; }
+      document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(b.dataset.copy).then(done).catch(fallback);
+    } else fallback();
   });
 
   /* ---------------- 进度条式高亮当前锚点 ---------------- */

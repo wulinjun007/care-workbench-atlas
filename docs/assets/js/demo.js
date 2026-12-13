@@ -120,5 +120,13 @@
     draw();
   }));
   playBtn.addEventListener("click", play);
+  // 标签页方向键切换
+  document.getElementById("demo-tabs").addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    e.preventDefault();
+    const k = tabs.findIndex((x) => x.getAttribute("aria-selected") === "true");
+    const next = tabs[(k + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+    next.focus(); next.click();
+  });
   draw();
 })();
