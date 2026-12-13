@@ -17,7 +17,7 @@
 ## 目录
 
 ```
-site/                 静态站点（GitHub Pages 发布目录）
+docs/                静态站点（GitHub Pages 发布目录，Pages 源设为 /docs）
   index.html          排名总表
   workbenches.html    20 个项目逐项图解
   demo.html           三路径演示（正常/超时/退回）
@@ -46,7 +46,7 @@ research/
 ## 本地看
 
 ```bash
-cd site
+cd docs
 python3 -m http.server 8971
 # 打开 http://127.0.0.1:8971/
 ```
@@ -104,6 +104,6 @@ uv pip install --python .venv/bin/python langgraph langgraph-checkpoint-sqlite
 ## 许可
 
 - 本站文字：CC BY 4.0
-- 本站代码（`trial/` 与 `site/assets/js`）：MIT
-- 截图版权归各项目作者，来源与许可见 `site/sources.html`
+- 本站代码（`trial/` 与 `docs/assets/js`）：MIT
+- 截图版权归各项目作者，来源与许可见 `docs/sources.html`
 - 政策原文版权归原发布机构
